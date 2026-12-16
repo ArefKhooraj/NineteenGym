@@ -1,8 +1,6 @@
-# قالب جیم‌پلن (Template)
+# قالب NineteenGym (Template)
 
 قالب ظاهری و تعاملی MVP. با HTML، CSS و JavaScript ساده نوشته شده است: فریم‌ورک و مرحله‌ی build ندارد. روی GitHub Pages یا هر هاست استاتیکی مستقیم اجرا می‌شود.
-
-> «جیم‌پلن» فقط نام موقت است و در صفحه‌ها، `shell.js` و `print.js` آمده است.
 
 نسخه‌ی آنلاین: https://arefkhooraj.github.io/NineteenGym/ (فهرست صفحات: [`pages.html`](https://arefkhooraj.github.io/NineteenGym/pages.html))
 

@@ -146,7 +146,7 @@
       '<span class="doc-coach__mark">' + GP.icon('logo') + '</span></div>';
   }
   function footHTML(n) {
-    return '<footer class="doc-foot"><span>تهیه‌شده توسط ' + esc(c.name) + ' با جیم‌پلن · ' + esc(issued) + '</span>' +
+    return '<footer class="doc-foot"><span>تهیه‌شده توسط ' + esc(c.name) + ' با NineteenGym · ' + esc(issued) + '</span>' +
       '<span>صفحه‌ی ' + fa(n) + ' از ' + fa(pageCount) + '</span></footer>';
   }
   function kv(k, val, warn) {

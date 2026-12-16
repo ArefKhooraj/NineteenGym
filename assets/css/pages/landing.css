@@ -152,3 +152,9 @@
   .prices { grid-template-columns: repeat(3, 1fr); }
   .faq { max-width: 760px; }
 }
+
+/* گوشی‌های باریک: اسم لاتین برند جا شود (تم از داخل پنل هم عوض می‌شود) */
+@media (max-width: 419px) {
+  .lp-nav [data-theme-toggle] { display: none; }
+  .topbar .brand { gap: 8px; }
+}

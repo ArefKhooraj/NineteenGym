@@ -25,7 +25,7 @@
 
   var topbar =
     '<header class="topbar">' +
-      '<a class="brand" href="index.html"><span class="brand__mark">' + icon('logo') + '</span>جیم‌پلن</a>' +
+      '<a class="brand" href="index.html"><span class="brand__mark">' + icon('logo') + '</span>NineteenGym</a>' +
       '<nav class="nav-desktop" aria-label="ناوبری اصلی">' + NAV.map(function (n) { return link(n, ''); }).join('') + '</nav>' +
       '<span class="topbar__spacer"></span>' +
       '<button class="btn btn--primary btn--sm desktop-only" data-open-sheet="sheet-create">' + icon('plus') + 'ساختن</button>' +
