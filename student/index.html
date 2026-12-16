@@ -33,6 +33,7 @@
     <div class="seg mb-4" data-tabs role="tablist">
       <button class="seg__btn is-on" data-tab="#st-training" role="tab" aria-selected="true"><svg class="i"><use href="#i-dumbbell"></use></svg>تمرین</button>
       <button class="seg__btn" data-tab="#st-diet" role="tab" aria-selected="false"><svg class="i"><use href="#i-utensils"></use></svg>تغذیه</button>
+      <button class="seg__btn" data-tab="#st-supps" role="tab" aria-selected="false"><svg class="i"><use href="#i-pill"></use></svg>مکمل</button>
       <button class="seg__btn" data-tab="#st-me" role="tab" aria-selected="false"><svg class="i"><use href="#i-user"></use></svg>من</button>
     </div>
 
@@ -51,6 +52,11 @@
     <section id="st-diet" role="tabpanel" hidden>
       <div class="fuel" id="st-fuel"></div>
       <div class="meals" id="st-meals"></div>
+    </section>
+
+    <!-- ============ مکمل و ویتامین ============ -->
+    <section id="st-supps" role="tabpanel" hidden>
+      <div id="st-supps-body"></div>
     </section>
 
     <!-- ============ من ============ -->
@@ -87,6 +93,7 @@
 
   <script src="../assets/js/icons.js"></script>
   <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/data-supplements.js"></script>
   <script src="../assets/js/core.js"></script>
   <script src="../assets/js/ui.js"></script>
   <script src="../assets/js/program-render.js"></script>

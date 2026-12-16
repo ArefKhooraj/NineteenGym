@@ -207,6 +207,25 @@
 }
 .doc-table tr.ss-label td:first-child { box-shadow: inset -.42em 0 0 var(--brand); }
 
+/* بخش‌های داخل جدول: «صبح ناشتا» / «تمرین اصلی» / «مکمل‌ها» */
+.doc-table tr.part td {
+  padding: .3em .55em .2em;
+  background: var(--soft);
+  color: var(--ink-2);
+  font-size: .76em;
+  font-weight: 900;
+}
+.doc-table tr.part--fasted td { background: #fff4d6; color: #8a5a00; }
+.doc-meal--fasted .doc-meal__head { border-bottom-color: #c98a00; }
+.doc-meal--fasted .doc-meal__name { color: #8a5a00; }
+
+/* مکمل‌ها */
+.doc-supps { margin-top: .1em; border: 1px solid var(--rule); border-radius: .6em; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.doc-supps td { border-bottom: 1px solid var(--rule); }
+.doc-table .c-dose--sm { font-size: .92em; }
+.doc-table .c-time { color: var(--ink); font-size: .86em; font-weight: 700; }
+.doc-table .c-freq { color: var(--ink-2); font-size: .8em; white-space: nowrap; }
+
 /* ---------- تغذیه ---------- */
 .doc-fuel { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: .6em; }
 .doc-fuel__cell { padding: .5em .8em; border: 1px solid var(--rule); border-radius: .6em; }

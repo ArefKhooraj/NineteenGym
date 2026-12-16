@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مکمل و ویتامین — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/builder.css">
+</head>
+<body class="app app--task">
+
+  <!-- ============ نوار بالا ============ -->
+  <header class="topbar topbar--task">
+    <a class="icon-btn" href="student.html" aria-label="بازگشت به پروفایل شاگرد"><svg class="i"><use href="#i-back"></use></svg></a>
+    <div class="topbar__heading">
+      <div class="topbar__title">مکمل و ویتامین</div>
+      <div class="topbar__sub" id="tb-sub"></div>
+    </div>
+    <span class="save-state desktop-only" id="save-state"><svg class="i"><use href="#i-check"></use></svg>ذخیره شد</span>
+    <a class="btn btn--primary btn--sm" href="../student/print.html"><svg class="i"><use href="#i-file"></use></svg>PDF</a>
+  </header>
+
+  <main class="page">
+    <div class="who" id="who"></div>
+    <div class="callout mb-4" id="limit" hidden></div>
+
+    <nav class="seg seg--3 mb-4" aria-label="نوع برنامه">
+      <a class="seg__btn" href="training.html"><svg class="i"><use href="#i-dumbbell"></use></svg>تمرینی</a>
+      <a class="seg__btn" href="diet.html"><svg class="i"><use href="#i-utensils"></use></svg>غذایی</a>
+      <a class="seg__btn is-on" href="supplements.html" aria-current="page"><svg class="i"><use href="#i-pill"></use></svg>مکمل</a>
+    </nav>
+
+    <div id="sp-sections"></div>
+  </main>
+
+  <div class="action-bar">
+    <div class="action-bar__inner">
+      <button class="btn btn--secondary btn--lg" data-sp-open="vit"><svg class="i"><use href="#i-plus"></use></svg>ویتامین</button>
+      <button class="btn btn--primary btn--lg" data-sp-open="supp"><svg class="i"><use href="#i-plus"></use></svg>مکمل</button>
+    </div>
+  </div>
+
+  <!-- ============ شیت: انتخاب مکمل / ویتامین ============ -->
+  <div class="sheet sheet--full" id="sheet-sp-picker" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sp-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title"><span id="sp-title"></span><div class="sheet__sub" id="sp-sub"></div></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="picker-tools">
+          <div class="seg seg--sm" id="sp-type"></div>
+          <div class="input-wrap">
+            <svg class="i"><use href="#i-search"></use></svg>
+            <input class="input" id="sp-search" type="search" autocomplete="off" placeholder="جست‌وجو… مثلاً «زینک» یا «Omega»">
+          </div>
+          <div class="chips chips--scroll" id="sp-chips"></div>
+        </div>
+        <div id="sp-list"></div>
+      </div>
+      <div class="sheet__foot">
+        <button class="btn btn--secondary btn--block" data-close-sheet id="sp-done">تمام</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: ویرایش یک مکمل ============ -->
+  <div class="sheet" id="sheet-sp-edit" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="spe-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title"><span id="spe-title"></span><div class="sheet__sub" id="spe-sub"></div></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body" id="spe-body"></div>
+      <div class="sheet__foot">
+        <button class="icon-btn icon-btn--filled btn--danger" id="spe-del" aria-label="حذف"><svg class="i"><use href="#i-trash"></use></svg></button>
+        <button class="btn btn--primary grow" data-close-sheet><svg class="i"><use href="#i-check"></use></svg>تمام</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/data-supplements.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/program-render.js"></script>
+  <script src="../assets/js/pages/supplements.js"></script>
+</body>
+</html>

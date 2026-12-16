@@ -18,9 +18,9 @@
   document.title = 'برنامه ' + s.name + ' — ' + prog.period.title;
 
   /* ---------- صفحه‌ی ۱: تمرین ---------- */
-  function dayHTML(d, i) {
+  function rowsHTML(list) {
     var rows = '';
-    GP.blocks(d.items).forEach(function (b, bi) {
+    GP.blocks(list).forEach(function (b, bi) {
       var ss = GP.isSuperset(b);
       if (ss) {
         rows += '<tr class="ss-label"><td></td><td colspan="4">' + GP.supersetName(b.items.length) + ' — پشت سر هم، بدون استراحت</td></tr>';
@@ -36,10 +36,20 @@
           '<td class="c-check"><span></span></td></tr>';
       });
     });
+    return rows;
+  }
+
+  function dayHTML(d, i) {
+    var main = !d.rest && d.items.length, rows = '';
+    if (d.fasted.length) {
+      rows += '<tr class="part part--fasted"><td colspan="5">☀ صبح ناشتا — قبل از صبحانه</td></tr>' + rowsHTML(d.fasted);
+      if (main) rows += '<tr class="part"><td colspan="5">تمرین اصلی</td></tr>';
+    }
+    if (main) rows += rowsHTML(d.items);
     return '<section class="doc-day"><div class="doc-day__head">' +
       '<span class="doc-day__name">' + GP.DAYS[i] + '</span>' +
-      '<span class="doc-day__title">' + esc(d.title || '') + '</span>' +
-      '<span class="doc-day__meta">' + fa(d.items.length) + ' حرکت</span></div>' +
+      '<span class="doc-day__title">' + (d.rest ? 'استراحت' : esc(d.title || '')) + '</span>' +
+      '<span class="doc-day__meta">' + GP.dayMeta(d) + '</span></div>' +
       '<table class="doc-table"><thead><tr><th class="c-no">#</th><th>حرکت</th><th>ست × تکرار</th><th>استراحت</th><th class="c-check">✓</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table></section>';
   }
@@ -47,7 +57,8 @@
   function trainingPage(n) {
     var work = [], off = [];
     prog.days.forEach(function (d, i) {
-      if (d.rest || !d.items.length) off.push(GP.DAYS[i]); else work.push(dayHTML(d, i));
+      var has = (!d.rest && d.items.length) || d.fasted.length;
+      if (has) work.push(dayHTML(d, i)); else off.push(GP.DAYS[i]);
     });
     return '<section class="pg" data-fit>' +
       '<header class="doc-head">' +
@@ -63,7 +74,7 @@
         kv('محدودیت', s.limit ? esc(s.limit) : 'ندارد', !!s.limit) +
       '</section>' +
       (prog.coachNote ? '<div class="doc-note"><b>یادداشت مربی: </b>' + esc(prog.coachNote) + '</div>' : '') +
-      '<h2 class="doc-h">برنامه‌ی تمرینی هفتگی <small>' + fa(work.length) + ' جلسه در هفته</small></h2>' +
+      '<h2 class="doc-h">برنامه‌ی تمرینی هفتگی <small>' + fa(prog.days.filter(function (d) { return !d.rest && d.items.length; }).length) + ' جلسه در هفته</small></h2>' +
       '<div class="pg__body"><div class="doc-days">' +
         work.join('') +
         (off.length ? '<div class="doc-off"><b>استراحت:</b> ' + off.join('، ') + '</div>' : '') +
@@ -82,10 +93,28 @@
         '<td class="c-cal">' + fa(mm.cal, 0) + '</td>' +
         '<td class="c-num">' + fa(mm.p, 0) + '</td><td class="c-num">' + fa(mm.c, 0) + '</td><td class="c-num">' + fa(mm.f, 0) + '</td></tr>';
     }).join('');
-    return '<section class="doc-meal"><div class="doc-meal__head"><span class="doc-meal__name">' + esc(meal.name) + '</span>' +
+    return '<section class="doc-meal' + (GP.isFasted(meal.name) ? ' doc-meal--fasted' : '') + '"><div class="doc-meal__head"><span class="doc-meal__name">' + (GP.isFasted(meal.name) ? '☀ ' : '') + esc(meal.name) + '</span>' +
       '<span class="doc-meal__sum">' + fa(m.cal, 0) + ' کالری · پروتئین ' + fa(m.p, 0) + 'g</span></div>' +
       '<table class="doc-table"><thead><tr><th>غذا</th><th>مقدار</th><th class="c-cal">کالری</th><th class="c-num">پروتئین</th><th class="c-num">کربو</th><th class="c-num">چربی</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table></section>';
+  }
+
+  /* مکمل‌ها و ویتامین‌ها: یک جدول با دو بخش، به ترتیب زمان مصرف */
+  function suppsHTML() {
+    if (!prog.supps.length) return '';
+    var body = ['supp', 'vit'].map(function (type) {
+      var list = prog.supps.filter(function (x) { var s = GP.supp(x.s); return s && s.t === type; }).sort(GP.suppOrder);
+      if (!list.length) return '';
+      return '<tr class="part"><td colspan="4">' + GP.SUPP_TYPES[type].name + '</td></tr>' + list.map(function (it) {
+        var s = GP.supp(it.s);
+        return '<tr><td class="c-name">' + esc(s.n) + (it.note ? '<em>' + esc(it.note) + '</em>' : '') + '</td>' +
+          '<td class="c-dose c-dose--sm">' + esc(it.d) + '</td>' +
+          '<td class="c-time">' + GP.sortTimes(it.t).map(esc).join('، ') + '</td>' +
+          '<td class="c-freq">' + esc(it.fq || '') + '</td></tr>';
+      }).join('');
+    }).join('');
+    return '<h2 class="doc-h">مکمل‌ها و ویتامین‌ها</h2>' +
+      '<table class="doc-table doc-supps"><thead><tr><th>نام</th><th>دوز</th><th>زمان مصرف</th><th>تکرار</th></tr></thead><tbody>' + body + '</tbody></table>';
   }
 
   function dietPage(n) {
@@ -94,18 +123,18 @@
     return '<section class="pg" data-fit>' +
       '<header class="doc-head doc-head--mini">' +
         '<div><div class="doc-kicker">' + esc(prog.period.title) + '</div>' +
-        '<div class="doc-title">برنامه‌ی غذایی ' + esc(s.name) + '</div></div>' +
+        '<div class="doc-title">' + (meals.length ? 'برنامه‌ی غذایی' + (prog.supps.length ? ' و مکمل' : '') : 'مکمل و ویتامین') + ' ' + esc(s.name) + '</div></div>' +
         coachHTML() +
       '</header>' +
-      '<h2 class="doc-h">جمع روزانه</h2>' +
+      (meals.length ? '<h2 class="doc-h">جمع روزانه</h2>' +
       '<div class="doc-fuel">' +
         '<div class="doc-fuel__cell doc-fuel__cell--cal"><b>' + fa(total.cal, 0) + '</b><span>کالری در روز</span></div>' +
         '<div class="doc-fuel__cell"><b>' + fa(total.p, 0) + 'g</b><span>پروتئین</span></div>' +
         '<div class="doc-fuel__cell"><b>' + fa(total.c, 0) + 'g</b><span>کربوهیدرات</span></div>' +
         '<div class="doc-fuel__cell"><b>' + fa(total.f, 0) + 'g</b><span>چربی</span></div>' +
       '</div>' +
-      '<h2 class="doc-h">وعده‌ها <small>' + fa(meals.length) + ' وعده</small></h2>' +
-      '<div class="pg__body"><div class="doc-meals">' + meals.map(mealHTML).join('') + '</div></div>' +
+      '<h2 class="doc-h">وعده‌ها <small>' + fa(meals.length) + ' وعده</small></h2>' : '') +
+      '<div class="pg__body"><div class="doc-meals">' + meals.map(mealHTML).join('') + '</div>' + suppsHTML() + '</div>' +
       footHTML(n) +
     '</section>';
   }
@@ -126,8 +155,8 @@
   }
 
   /* اگر یکی از دو برنامه خالی باشد، فقط صفحه‌ی دیگری ساخته می‌شود */
-  var hasTraining = prog.days.some(function (d) { return !d.rest && d.items.length; });
-  var hasDiet = (prog.meals || []).some(function (m) { return m.items.length; });
+  var hasTraining = prog.days.some(function (d) { return (!d.rest && d.items.length) || d.fasted.length; });
+  var hasDiet = (prog.meals || []).some(function (m) { return m.items.length; }) || prog.supps.length > 0;
   var pageCount = (hasTraining ? 1 : 0) + (hasDiet ? 1 : 0);
   $('#paper').innerHTML =
     (hasTraining ? trainingPage(1) : '') +

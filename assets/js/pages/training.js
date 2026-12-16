@@ -23,6 +23,13 @@
 
   var day = function () { return prog.days[dayIdx]; };
 
+  /* هر روز دو بخش دارد: «صبح ناشتا» (d.fasted) و تمرین اصلی (d.items).
+     sec می‌گوید انتخاب، ویرایش و افزودن روی کدام بخش است. */
+  var sec = 'main';
+  function items(d) { d = d || day(); return sec === 'fasted' ? d.fasted : d.items; }
+  function setItems(a) { if (sec === 'fasted') day().fasted = a; else day().items = a; }
+  function secOf(el) { var box = el.closest('[data-sec]'); return box ? box.dataset.sec : 'main'; }
+
   /* ---------- ذخیره‌ی خودکار ---------- */
   var saveTimer;
   function save() {
@@ -73,15 +80,15 @@
     t.value = d.rest ? 'روز استراحت' : (d.title || '');
     t.disabled = d.rest;
 
-    var html;
+    var html, fz = fastedHTML(d);
     if (d.rest) {
-      html =
+      html = fz +
         '<div class="restday"><div class="restday__icon">' + icon('moon') + '</div>' +
         '<div class="restday__title">روز استراحت</div>' +
         '<p class="muted small">شاگرد این روز را صریحاً «استراحت» می‌بیند — نه یک روز جاافتاده.</p>' +
         '<button class="btn btn--secondary mt-2" data-act="toggle-rest">' + icon('dumbbell') + 'تبدیل به روز تمرین</button></div>';
     } else if (!d.items.length) {
-      html =
+      html = fz +
         '<div class="empty"><div class="empty__icon">' + icon('dumbbell', 'i--lg') + '</div>' +
         '<div class="empty__title">' + GP.DAYS[dayIdx] + ' هنوز خالی است</div>' +
         '<p class="empty__text">حرکت اضافه کنید، از روز دیگری کپی کنید، یا اگر تمرین ندارد استراحتش بزنید.</p>' +
@@ -91,10 +98,22 @@
         '<button class="btn btn--ghost" data-act="toggle-rest">' + icon('moon') + 'روز استراحت</button>' +
         '</div></div>';
     } else {
-      html = '<div class="ex-list">' + GP.blocksHTML(d.items, { selecting: selecting, picked: picked }) + '</div>' +
+      html = fz + (d.fasted.length ? '<div class="main-head">' + icon('dumbbell') + 'تمرین اصلی</div>' : '') +
+        '<div class="ex-list" data-sec="main">' + GP.blocksHTML(d.items, { selecting: selecting && sec === 'main', picked: picked }) + '</div>' +
         (selecting ? '' : '<button class="add-inline" data-act="open-picker">' + icon('plus') + 'افزودن حرکت</button>');
     }
     $('#day-body').innerHTML = html;
+  }
+
+  /* بخش «صبح ناشتا»: هوازی ناشتا و… جدا از جلسه‌ی اصلی */
+  function fastedHTML(d) {
+    if (!d.fasted.length) {
+      return selecting ? '' : '<button class="fasted-add" data-act="open-picker" data-sec="fasted">' + icon('sunrise') + 'افزودن تمرین صبح ناشتا</button>';
+    }
+    return '<section class="fasted"><div class="fasted__head">' + icon('sunrise') + 'صبح ناشتا <small>قبل از صبحانه</small></div>' +
+      '<div class="ex-list" data-sec="fasted">' + GP.blocksHTML(d.fasted, { selecting: selecting && sec === 'fasted', picked: picked }) + '</div>' +
+      (selecting ? '' : '<button class="add-inline" data-act="open-picker" data-sec="fasted">' + icon('plus') + 'افزودن به ناشتا</button>') +
+      '</section>';
   }
 
   /* ---------- نوار عمل پایین ---------- */
@@ -128,7 +147,7 @@
       menuItem('copy', 'کپی این روز به…', 'مثلاً همین تمرین برای روز دوم سینه', 'copy-to', d.rest || !d.items.length) +
       menuItem('refresh', 'جایگزینی با روز دیگر', 'محتوای یک روز دیگر اینجا کپی می‌شود', 'copy-from') +
       menuItem(d.rest ? 'dumbbell' : 'moon', d.rest ? 'تبدیل به روز تمرین' : 'تبدیل به روز استراحت', '', 'toggle-rest') +
-      (d.items.length && !d.rest ? menuItem('trash', 'پاک کردن همه‌ی حرکات', '', 'clear-day', false, true) : '');
+      ((d.items.length && !d.rest) || d.fasted.length ? menuItem('trash', 'پاک کردن همه‌ی حرکات', 'تمرین اصلی و صبح ناشتا', 'clear-day', false, true) : '');
   }
 
   function renderAll() {
@@ -142,22 +161,22 @@
 
   /* ---------- سوپرست ---------- */
   function makeSuperset() {
-    var d = day();
+    var list = items();
     var idx = picked.slice().sort(function (a, b) { return a - b; });
     if (idx.length < 2) return;
 
-    var id = Math.max.apply(null, [0].concat(d.items.map(function (x) { return x.ss || 0; }))) + 1;
-    var moving = idx.map(function (i) { return d.items[i]; });
-    var rest = d.items.filter(function (_, i) { return idx.indexOf(i) < 0; });
-    var pos = d.items.slice(0, idx[0]).filter(function (_, i) { return idx.indexOf(i) < 0; }).length;
+    var id = Math.max.apply(null, [0].concat(list.map(function (x) { return x.ss || 0; }))) + 1;
+    var moving = idx.map(function (i) { return list[i]; });
+    var rest = list.filter(function (_, i) { return idx.indexOf(i) < 0; });
+    var pos = list.slice(0, idx[0]).filter(function (_, i) { return idx.indexOf(i) < 0; }).length;
 
     moving.forEach(function (m, k) {
       m.ss = id;
       if (k < moving.length - 1) m.rest = 0;   // بین اعضای سوپرست استراحت نیست
     });
     Array.prototype.splice.apply(rest, [pos, 0].concat(moving));
-    d.items = rest;
-    GP.normalize(d.items);
+    GP.normalize(rest);
+    setItems(rest);
 
     exitSelect();
     save();
@@ -167,8 +186,8 @@
 
   /* جابه‌جایی: حرکت تکی کل بلوکش را جابه‌جا می‌کند؛ عضو سوپرست فقط داخل سوپرست */
   function move(i, dir) {
-    var d = day(), it = d.items[i];
-    var blocks = GP.blocks(d.items);
+    var list = items(), it = list[i];
+    var blocks = GP.blocks(list);
     var bi = blocks.findIndex(function (b) { return b.items.some(function (x) { return x.i === i; }); });
     var b = blocks[bi];
 
@@ -177,14 +196,15 @@
       var k2 = k + dir;
       if (k2 < 0 || k2 >= b.items.length) return i;
       var j = b.items[k2].i;
-      var tmp = d.items[i]; d.items[i] = d.items[j]; d.items[j] = tmp;
+      var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
       return j;
     }
     var bj = bi + dir;
     if (bj < 0 || bj >= blocks.length) return i;
     var t = blocks[bi]; blocks[bi] = blocks[bj]; blocks[bj] = t;
-    d.items = blocks.reduce(function (acc, x) { return acc.concat(x.items.map(function (y) { return y.it; })); }, []);
-    return d.items.indexOf(it);
+    list = blocks.reduce(function (acc, x) { return acc.concat(x.items.map(function (y) { return y.it; })); }, []);
+    setItems(list);
+    return list.indexOf(it);
   }
 
   /* ---------- انتخاب‌گر حرکت ---------- */
@@ -193,7 +213,7 @@
     pk = { sel: [], cfg: {}, open: null, muscle: 'freq', q: '' };
     $('#pk-search').value = '';
     $('#pk-ss').checked = false;
-    $('#pk-title').textContent = 'افزودن حرکت · ' + GP.DAYS[dayIdx];
+    $('#pk-title').textContent = 'افزودن حرکت · ' + GP.DAYS[dayIdx] + (sec === 'fasted' ? ' · صبح ناشتا' : '');
     renderPickerChips();
     renderPicker();
     GP.openSheet('sheet-picker');
@@ -211,7 +231,7 @@
      داده، همان ست و تکرار؛ وگرنه پیش‌فرض‌های مربی */
   function startConfig(id) {
     var found = null;
-    prog.days.forEach(function (d) { d.items.forEach(function (it) { if (it.ex === id) found = it; }); });
+    prog.days.forEach(function (d) { d.items.concat(d.fasted).forEach(function (it) { if (it.ex === id) found = it; }); });
     if (found) {
       return { sets: found.sets, reps: found.reps, rest: found.rest || GP.DEFAULTS.rest, from: 'last' };
     }
@@ -302,16 +322,16 @@
   }
 
   function pickerAdd() {
-    var d = day();
-    d.rest = false;
+    var d = day(), list = items();
+    if (sec === 'main') d.rest = false;   // ناشتا روی روز استراحت هم مجاز است
     var n = pk.sel.length;
     var ss = null;
     if ($('#pk-ss').checked && n > 1) {
-      ss = Math.max.apply(null, [0].concat(d.items.map(function (x) { return x.ss || 0; }))) + 1;
+      ss = Math.max.apply(null, [0].concat(list.map(function (x) { return x.ss || 0; }))) + 1;
     }
     pk.sel.forEach(function (id, k) {
       var c = pk.cfg[id];
-      d.items.push({
+      list.push({
         ex: id,
         sets: c.sets,
         reps: c.reps,
@@ -323,7 +343,7 @@
     save();
     GP.closeSheet($('#sheet-picker'));
     renderAll();
-    GP.toast(fa(n) + ' حرکت اضافه شد' + (ss ? ' به‌صورت ' + GP.supersetName(n) : ''));
+    GP.toast(fa(n) + ' حرکت' + (sec === 'fasted' ? ' به صبح ناشتا' : '') + ' اضافه شد' + (ss ? ' به‌صورت ' + GP.supersetName(n) : ''));
   }
 
   /* ---------- ویرایش یک حرکت ---------- */
@@ -340,14 +360,14 @@
   }
 
   function renderEdit() {
-    var it = day().items[editI];
+    var it = items()[editI];
     if (!it) return;
     var ex = GP.ex(it.ex);
 
     $('#edit-body').innerHTML =
       '<div class="edit-hero"><span class="row__icon row__icon--accent">' + icon('dumbbell') + '</span>' +
       '<div class="grow"><div class="edit-hero__name">' + esc(ex.n) + '</div>' +
-      '<div class="muted tiny">' + esc(ex.m) + ' · ' + esc(ex.g) + (it.ss != null ? ' · عضو سوپرست' : '') + '</div></div></div>' +
+      '<div class="muted tiny">' + esc(ex.m) + ' · ' + esc(ex.g) + (it.ss != null ? ' · عضو سوپرست' : '') + (sec === 'fasted' ? ' · صبح ناشتا' : '') + '</div></div></div>' +
 
       '<div class="dose-preview" id="ed-preview">' + GP.doseHTML(it) + '</div>' +
 
@@ -372,7 +392,7 @@
   }
 
   function afterEdit(full) {
-    var it = day().items[editI];
+    var it = items()[editI];
     $('#ed-preview').innerHTML = GP.doseHTML(it);
     if (full) renderEdit();
     renderBody();
@@ -424,6 +444,7 @@
     var has = prog.days.some(function (d) { return d.items.length; });
     if (has && !confirm('برنامه‌ی فعلی با قالب «' + t.name + '» جایگزین شود؟')) return;
     prog.days = GP.clone(t.days || GP.PROGRAM.days);
+    prog.days.forEach(function (x) { x.fasted = x.fasted || []; });
     dayIdx = prog.days.findIndex(function (d) { return !d.rest; });
     save();
     GP.closeAllSheets();
@@ -445,7 +466,7 @@
   function act(a, el) {
     var d = day(), it, n;
     switch (a) {
-      case 'open-picker': exitSelect(); renderAll(); openPicker(); break;
+      case 'open-picker': exitSelect(); sec = (el && el.dataset.sec) || 'main'; renderAll(); openPicker(); break;
       case 'pk-add': pickerAdd(); break;
       case 'pk-custom': {
         var name = pk.q.trim();
@@ -479,17 +500,19 @@
       case 'clear-day':
         if (!confirm('همه‌ی حرکات ' + GP.DAYS[dayIdx] + ' پاک شود؟')) return;
         d.items = [];
+        d.fasted = [];
         save();
         GP.closeAllSheets();
         renderAll();
         break;
 
-      case 'sel-start': selecting = true; picked = []; renderAll(); break;
+      case 'sel-start': sec = 'main'; selecting = true; picked = []; renderAll(); break;
       case 'sel-cancel': exitSelect(); renderAll(); break;
       case 'sel-delete':
         n = picked.length;
-        d.items = d.items.filter(function (_, i) { return picked.indexOf(i) < 0; });
-        GP.normalize(d.items);
+        var kept = items().filter(function (_, i) { return picked.indexOf(i) < 0; });
+        GP.normalize(kept);
+        setItems(kept);
         exitSelect();
         save();
         renderAll();
@@ -499,8 +522,8 @@
 
       case 'ed-done': GP.closeSheet($('#sheet-edit')); break;
       case 'ed-del':
-        d.items.splice(editI, 1);
-        GP.normalize(d.items);
+        items().splice(editI, 1);
+        GP.normalize(items());
         save();
         GP.closeSheet($('#sheet-edit'));
         renderAll();
@@ -532,6 +555,7 @@
     lpFired = false;
     lpTimer = setTimeout(function () {
       lpFired = true;
+      sec = secOf(r);
       selecting = true;
       picked = [+r.dataset.i];
       if (navigator.vibrate) navigator.vibrate(15);
@@ -548,26 +572,30 @@
 
     if ((el = t.closest('[data-day]'))) {
       dayIdx = +el.dataset.day;
+      sec = 'main';
       exitSelect();
       renderAll();
       return;
     }
     if ((el = t.closest('[data-unlink]'))) {
       var g = +el.dataset.unlink;
-      day().items.forEach(function (x) { if (x.ss === g) x.ss = null; });
+      var us = secOf(el), ul = us === 'fasted' ? day().fasted : day().items;
+      ul.forEach(function (x) { if (x.ss === g) x.ss = null; });
       save();
       renderAll();
       GP.toast('سوپرست جدا شد');
       return;
     }
     if ((el = t.closest('.ex[data-i]'))) {
-      var i = +el.dataset.i;
+      var i = +el.dataset.i, rs = secOf(el);
       if (selecting) {
+        if (rs !== sec) return;   // انتخاب فقط داخل یک بخش
         var k = picked.indexOf(i);
         if (k >= 0) picked.splice(k, 1); else picked.push(i);
         renderBody();
         renderActions();
       } else {
+        sec = rs;
         openEdit(i);
       }
       return;
@@ -634,7 +662,7 @@
     }
 
     /* ویرایش */
-    it = editI != null ? day().items[editI] : null;
+    it = editI != null ? items()[editI] : null;
     if (it && (el = t.closest('[data-ed-sets]'))) {
       it.sets = Math.max(1, Math.min(10, (+it.sets || 1) + (+el.dataset.edSets)));
       $('#ed-sets').textContent = fa(it.sets);
@@ -659,7 +687,7 @@
 
   document.addEventListener('input', function (e) {
     var id = e.target.id;
-    var it = editI != null ? day().items[editI] : null;
+    var it = editI != null ? items()[editI] : null;
     if (id === 'day-title') { day().title = e.target.value; save(); return; }
     if (id === 'pk-search') { pk.q = e.target.value; renderPickerChips(); renderPicker(); return; }
     if (e.target.hasAttribute('data-pk-reps-input')) {

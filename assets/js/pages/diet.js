@@ -54,9 +54,9 @@
       return;
     }
     $('#meals').innerHTML = prog.meals.map(function (meal, mi) {
-      var m = GP.mealMacros(meal);
-      return '<section class="meal">' +
-        '<header class="meal__head"><span class="meal__name">' + esc(meal.name) + '</span>' +
+      var m = GP.mealMacros(meal), fz = GP.isFasted(meal.name);
+      return '<section class="meal' + (fz ? ' meal--fasted' : '') + '">' +
+        '<header class="meal__head"><span class="meal__name">' + (fz ? icon('sunrise') : '') + esc(meal.name) + '</span>' +
         '<span class="meal__kcal">' + fa(m.cal, 0) + ' <small>کالری</small></span>' +
         '<button class="icon-btn icon-btn--sm" data-meal-menu="' + mi + '" aria-label="گزینه‌های وعده">' + icon('more') + '</button></header>' +
         meal.items.map(function (it, ii) { return GP.foodRowHTML(it, mi, ii, false); }).join('') +
@@ -266,11 +266,13 @@
     /* وعده */
     if ((el = t.closest('[data-meal-name]'))) {
       var name = el.dataset.mealName;
-      prog.meals.push({ name: name, items: [] });
+      /* «صبح ناشتا» همیشه اول روز می‌آید */
+      var at = GP.isFasted(name) ? 0 : prog.meals.length;
+      prog.meals.splice(at, 0, { name: name, items: [] });
       save();
       GP.closeAllSheets();
       renderAll();
-      openFoodPicker(prog.meals.length - 1);
+      openFoodPicker(at);
       return;
     }
     if ((el = t.closest('#meal-custom-add'))) {
@@ -338,7 +340,8 @@
 
   /* چیپ‌های نام وعده */
   $('#meal-names').innerHTML = GP.MEAL_NAMES.map(function (n) {
-    return '<button class="chip" data-meal-name="' + esc(n) + '">' + esc(n) + '</button>';
+    var fz = GP.isFasted(n);
+    return '<button class="chip' + (fz ? ' chip--fasted' : '') + '" data-meal-name="' + esc(n) + '">' + (fz ? icon('sunrise') : '') + esc(n) + '</button>';
   }).join('');
 
   renderHeader();

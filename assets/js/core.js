@@ -165,14 +165,45 @@
 
   /* ---------- ذخیره‌ی دمو ----------
      تغییرات مربی در مرورگر ذخیره می‌شود تا در پنل شاگرد و PDF هم دیده شود. */
-  var KEY = 'gp-demo-program-v1';
+  var KEY = 'gp-demo-program-v2';
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+
+  /* فیلدهای تازه را به برنامه‌های قدیمی‌تر اضافه می‌کند */
+  function upgrade(p) {
+    p.supps = p.supps || [];
+    p.customSupps = p.customSupps || [];
+    p.days.forEach(function (d) { d.fasted = d.fasted || []; });
+    /* مکمل‌های شخصی مربی به کتابخانه اضافه می‌شوند */
+    if (GP.SUPPS) p.customSupps.forEach(function (c) { if (!GP.supp(c.id)) GP.SUPPS.push(c); });
+    return p;
+  }
 
   GP.clone = clone;
   GP.loadProgram = function () {
-    try { var s = localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) {}
-    return clone(GP.PROGRAM);
+    try { var s = localStorage.getItem(KEY); if (s) return upgrade(JSON.parse(s)); } catch (e) {}
+    return upgrade(clone(GP.PROGRAM));
   };
+
+  /* ---------- مکمل و ویتامین ---------- */
+  GP.supp = function (id) { return (GP.SUPPS || []).find(function (x) { return x.id === id; }); };
+
+  /* ترتیب زمانی: زمان‌های پیش‌فرض به ترتیب روز، زمان‌های دلخواه آخر */
+  GP.timeRank = function (t) {
+    var i = (GP.SUPP_TIMES || []).indexOf(t);
+    return i < 0 ? 99 : i;
+  };
+  GP.sortTimes = function (list) {
+    return list.slice().sort(function (a, b) { return GP.timeRank(a) - GP.timeRank(b); });
+  };
+  /* ترتیب آیتم‌ها بر اساس اولین زمان مصرفشان */
+  GP.suppOrder = function (a, b) {
+    var ra = Math.min.apply(null, (a.t.length ? a.t : ['']).map(GP.timeRank));
+    var rb = Math.min.apply(null, (b.t.length ? b.t : ['']).map(GP.timeRank));
+    return ra - rb;
+  };
+
+  /* وعده‌ی «صبح ناشتا» همیشه اولِ روز است */
+  GP.isFasted = function (name) { return name === GP.FASTED; };
   GP.saveProgram = function (p) {
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
   };

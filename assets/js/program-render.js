@@ -9,9 +9,17 @@
   var LETTERS = 'ABCDEF';
 
   GP.dayMeta = function (d) {
-    if (d.rest) return 'استراحت';
-    if (!d.items.length) return 'خالی';
-    return fa(d.items.length) + ' حرکت';
+    var f = d.fasted && d.fasted.length ? ' + ناشتا' : '';
+    if (d.rest) return 'استراحت' + f;
+    if (!d.items.length) return f ? 'فقط ناشتا' : 'خالی';
+    return fa(d.items.length) + ' حرکت' + f;
+  };
+
+  /* بخش «صبح ناشتا» فقط‌خواندنی، برای پنل شاگرد */
+  GP.fastedHTML = function (d) {
+    if (!d.fasted || !d.fasted.length) return '';
+    return '<section class="fasted"><div class="fasted__head">' + icon('sunrise') + 'صبح ناشتا <small>قبل از صبحانه</small></div>' +
+      '<div class="ex-list">' + GP.blocksHTML(d.fasted, { readonly: true }) + '</div></section>';
   };
 
   /* o: { readonly, selecting, picked: [] } */
@@ -70,6 +78,41 @@
       '<div class="food__end"><div class="food__kcal">' + fa(m.cal, 0) + ' <small class="muted tiny">کالری</small></div>' +
       '<div class="food__mpc"><span style="--c:var(--c-protein)">' + fa(m.p, 0) + '</span><span style="--c:var(--c-carb)">' + fa(m.c, 0) + '</span><span style="--c:var(--c-fat)">' + fa(m.f, 0) + '</span></div>' +
       '</div></' + tag + '>';
+  };
+
+  /* ---------- مکمل و ویتامین ---------- */
+  GP.suppRowHTML = function (it, i, readonly) {
+    var s = GP.supp(it.s) || { n: 'مورد حذف‌شده', t: 'supp' };
+    var times = GP.sortTimes(it.t).map(function (t) {
+      return '<span class="tchip' + (GP.isFasted(t) ? ' tchip--fasted' : '') + '">' + icon(GP.isFasted(t) ? 'sunrise' : 'clock') + esc(t) + '</span>';
+    }).join('');
+    var tag = readonly ? 'div' : 'button';
+    return '<' + tag + ' class="sp"' + (readonly ? '' : ' data-sp="' + i + '"') + '>' +
+      '<span class="row__icon' + (s.t === 'vit' ? ' row__icon--info' : ' row__icon--accent') + '">' + icon(s.t === 'vit' ? 'shield' : 'pill') + '</span>' +
+      '<span class="sp__body"><span class="sp__name">' + esc(s.n) + '</span>' +
+      '<span class="sp__meta"><b>' + esc(it.d) + '</b>' + (it.fq ? ' · ' + esc(it.fq) : '') + '</span>' +
+      '<span class="sp__times">' + times + '</span>' +
+      (it.note ? '<span class="sp__note">' + icon('info') + esc(it.note) + '</span>' : '') +
+      '</span>' + (readonly ? '' : icon('edit', 'muted')) + '</' + tag + '>';
+  };
+
+  /* دو بخش جدا: مکمل‌ها و ویتامین‌ها، هر کدام به ترتیب زمان مصرف */
+  GP.suppSectionsHTML = function (supps, o) {
+    o = o || {};
+    return ['supp', 'vit'].map(function (type) {
+      var T = GP.SUPP_TYPES[type];
+      var rows = supps.map(function (it, i) { return { it: it, i: i }; })
+        .filter(function (x) { var s = GP.supp(x.it.s); return s && s.t === type; })
+        .sort(function (a, b) { return GP.suppOrder(a.it, b.it); });
+      if (!rows.length && o.readonly) return '';
+      var body = rows.length
+        ? '<div class="sp-list">' + rows.map(function (x) { return GP.suppRowHTML(x.it, x.i, o.readonly); }).join('') + '</div>'
+        : '<button class="sp-empty" data-sp-open="' + type + '">' + icon('plus') + '<span><b>افزودن ' + T.one + '</b><small>' + T.ex + '</small></span></button>';
+      return '<section class="sp-section">' +
+        '<div class="section-head"><h2>' + icon(T.icon) + T.name + (rows.length ? ' <span class="chip__count">' + fa(rows.length) + '</span>' : '') + '</h2>' +
+        (o.readonly || !rows.length ? '' : '<button class="btn btn--ghost btn--sm" data-sp-open="' + type + '">' + icon('plus') + 'افزودن</button>') +
+        '</div>' + body + '</section>';
+    }).join('');
   };
 
   /* نوار هدف کالری و ماکرو — بالای سازنده‌ی غذایی و پنل شاگرد */

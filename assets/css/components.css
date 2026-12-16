@@ -635,3 +635,5 @@ a.seg__btn { text-decoration: none; }
 .metric__val small { font-size: var(--fs-sm); color: var(--muted); font-weight: var(--fw-bold); }
 .metric__delta { font-size: var(--fs-xs); font-weight: var(--fw-heavy); color: var(--ok); }
 @media (min-width: 960px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+
+.row__icon--info { background: var(--info-soft); color: var(--info); }

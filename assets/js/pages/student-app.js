@@ -29,11 +29,12 @@
 
     var d = prog.days[today];
     var el = $('#today');
+    var fz = d.fasted.length ? '<span>' + icon('sunrise') + 'صبح ناشتا: ' + d.fasted.map(function (it) { return (GP.ex(it.ex) || {}).n + ' ' + GP.doseText(it); }).join('، ') + '</span>' : '';
     if (d.rest || !d.items.length) {
       el.className = 'today today--rest';
       el.innerHTML = '<div class="today__label">امروز · ' + GP.DAYS[today] + '</div>' +
         '<div class="today__title">' + (d.rest ? 'روز استراحت' : 'تمرینی ندارید') + '</div>' +
-        '<div class="today__meta"><span>' + (d.rest ? 'بدنت امروز ریکاوری می‌کند. آب کافی بخور و خوب بخواب.' : 'مربی برای امروز تمرینی ننوشته است.') + '</span></div>';
+        '<div class="today__meta">' + fz + '<span>' + (d.rest ? 'بدنت امروز ریکاوری می‌کند. آب کافی بخور و خوب بخواب.' : 'مربی برای امروز تمرینی ننوشته است.') + '</span></div>';
       return;
     }
     var ss = GP.blocks(d.items).filter(GP.isSuperset).length;
@@ -42,7 +43,7 @@
       '<div class="today__title">' + esc(d.title || 'تمرین') + '</div>' +
       '<div class="today__meta"><span>' + icon('dumbbell') + fa(d.items.length) + ' حرکت</span>' +
       (ss ? '<span>' + icon('link') + fa(ss) + ' سوپرست</span>' : '') +
-      '<span>' + icon('clock') + 'حدود ' + fa(minutes(d)) + ' دقیقه</span></div>' +
+      '<span>' + icon('clock') + 'حدود ' + fa(minutes(d)) + ' دقیقه</span>' + fz + '</div>' +
       '<button class="btn btn--sm" data-goto-today>' + icon('chevron-left') + 'شروع تمرین</button>';
   }
 
@@ -59,14 +60,15 @@
     $('#st-day-title').textContent = d.rest ? 'استراحت' : (d.title || GP.DAYS[dayIdx]);
     $('#st-day-sub').textContent = GP.DAYS[dayIdx] + (dayIdx === today ? ' · امروز' : '');
 
-    var html;
+    var html, fz = GP.fastedHTML(d);
     if (d.rest) {
-      html = '<div class="restday"><div class="restday__icon">' + icon('moon') + '</div><div class="restday__title">روز استراحت</div>' +
+      html = fz + '<div class="restday"><div class="restday__icon">' + icon('moon') + '</div><div class="restday__title">روز استراحت</div>' +
         '<p class="muted small">ریکاوری بخشی از برنامه است. امروز تمرین نکن.</p></div>';
     } else if (!d.items.length) {
-      html = '<div class="empty"><div class="empty__title">برنامه‌ای برای این روز نیست</div></div>';
+      html = fz || '<div class="empty"><div class="empty__title">برنامه‌ای برای این روز نیست</div></div>';
     } else {
-      html = '<div class="ex-list">' + GP.blocksHTML(d.items, { readonly: true }) + '</div>';
+      html = fz + (fz ? '<div class="main-head">' + icon('dumbbell') + 'تمرین اصلی</div>' : '') +
+        '<div class="ex-list">' + GP.blocksHTML(d.items, { readonly: true }) + '</div>';
     }
     $('#st-day-body').innerHTML = html;
 
@@ -78,11 +80,19 @@
   function renderDiet() {
     $('#st-fuel').innerHTML = GP.fuelHTML(GP.dayMacros(prog.meals), prog.targets);
     $('#st-meals').innerHTML = prog.meals.map(function (meal, mi) {
-      var m = GP.mealMacros(meal);
-      return '<section class="meal"><header class="meal__head"><span class="meal__name">' + esc(meal.name) + '</span>' +
+      var m = GP.mealMacros(meal), fz = GP.isFasted(meal.name);
+      return '<section class="meal' + (fz ? ' meal--fasted' : '') + '"><header class="meal__head"><span class="meal__name">' + (fz ? icon('sunrise') : '') + esc(meal.name) + '</span>' +
         '<span class="meal__kcal">' + fa(m.cal, 0) + ' <small>کالری</small></span></header>' +
         meal.items.map(function (it, ii) { return GP.foodRowHTML(it, mi, ii, true); }).join('') + '</section>';
     }).join('');
+  }
+
+  /* ---------- مکمل و ویتامین ---------- */
+  function renderSupps() {
+    $('#st-supps-body').innerHTML = prog.supps.length
+      ? GP.suppSectionsHTML(prog.supps, { readonly: true })
+      : '<div class="empty"><div class="empty__icon">' + icon('pill', 'i--lg') + '</div><div class="empty__title">مکمل یا ویتامینی ندارید</div>' +
+        '<p class="empty__text">اگر مربی چیزی بنویسد، اینجا با زمان مصرفش می‌آید.</p></div>';
   }
 
   /* ---------- پروفایل ---------- */
@@ -115,5 +125,6 @@
   renderHello();
   renderTraining();
   renderDiet();
+  renderSupps();
   renderProfile();
 })();

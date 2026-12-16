@@ -228,3 +228,4 @@
   border: 1px solid var(--accent-line);
 }
 .plan__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-2); font-weight: var(--fw-heavy); }
+.tile--wide { grid-column: 1 / -1; }
