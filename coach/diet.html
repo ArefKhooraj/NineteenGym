@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>برنامه غذایی — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/builder.css">
+</head>
+<body class="app app--task">
+
+  <header class="topbar topbar--task">
+    <a class="icon-btn" href="student.html" aria-label="بازگشت به پروفایل شاگرد"><svg class="i"><use href="#i-back"></use></svg></a>
+    <div class="topbar__heading">
+      <div class="topbar__title">برنامه غذایی</div>
+      <div class="topbar__sub" id="tb-sub"></div>
+    </div>
+    <span class="save-state desktop-only" id="save-state"><svg class="i"><use href="#i-check"></use></svg>ذخیره شد</span>
+    <button class="icon-btn" data-open-sheet="sheet-program" aria-label="گزینه‌های برنامه"><svg class="i"><use href="#i-more"></use></svg></button>
+    <a class="btn btn--primary btn--sm" href="training.html#deliver" data-open-sheet="sheet-deliver"><svg class="i"><use href="#i-send"></use></svg>تحویل</a>
+  </header>
+
+  <main class="page">
+    <div class="who" id="who"></div>
+    <div class="callout mb-4" id="limit" hidden></div>
+
+    <nav class="seg mb-4" aria-label="نوع برنامه">
+      <a class="seg__btn" href="training.html"><svg class="i"><use href="#i-dumbbell"></use></svg>تمرینی</a>
+      <a class="seg__btn is-on" href="diet.html" aria-current="page"><svg class="i"><use href="#i-utensils"></use></svg>غذایی</a>
+    </nav>
+
+    <!-- هدف روزانه و پیشرفت — چسبان -->
+    <div class="fuel" id="fuel" data-open-targets role="button" tabindex="0" aria-label="ویرایش هدف کالری و ماکرو"></div>
+
+    <div class="meals" id="meals"></div>
+  </main>
+
+  <div class="action-bar">
+    <div class="action-bar__inner">
+      <button class="btn btn--secondary btn--lg" data-open-targets><svg class="i"><use href="#i-target"></use></svg><span class="desktop-only">هدف روزانه</span></button>
+      <button class="btn btn--primary btn--lg" data-open-sheet="sheet-meal"><svg class="i"><use href="#i-plus"></use></svg>افزودن وعده</button>
+    </div>
+  </div>
+
+  <!-- ============ شیت: انتخاب غذا ============ -->
+  <div class="sheet sheet--full" id="sheet-food-picker" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="pf-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title" id="pf-title">افزودن غذا</div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="picker-tools">
+          <div class="input-wrap">
+            <svg class="i"><use href="#i-search"></use></svg>
+            <input class="input" id="pf-search" type="search" autocomplete="off" placeholder="جست‌وجوی غذا… مثلاً «مرغ»" data-autofocus>
+          </div>
+          <div class="chips chips--scroll" id="pf-chips"></div>
+        </div>
+        <div id="pf-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: مقدار و واحد ============ -->
+  <div class="sheet" id="sheet-amount" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="am-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title"><span id="am-title"></span><div class="sheet__sub" id="am-sub"></div></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body" id="am-body"></div>
+      <div class="sheet__foot">
+        <button class="icon-btn icon-btn--filled btn--danger" id="am-del" aria-label="حذف از وعده"><svg class="i"><use href="#i-trash"></use></svg></button>
+        <button class="btn btn--primary grow" id="am-done"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: هدف کالری ============ -->
+  <div class="sheet" id="sheet-targets" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="هدف روزانه">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title">هدف روزانه</div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body" id="tg-body"></div>
+      <div class="sheet__foot"><button class="btn btn--primary btn--block" id="tg-save"><svg class="i"><use href="#i-check"></use></svg>ذخیره‌ی هدف</button></div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: وعده‌ی جدید ============ -->
+  <div class="sheet" id="sheet-meal" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="وعده‌ی جدید">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title">وعده‌ی جدید</div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="chips" id="meal-names"></div>
+        <div class="row-flex mt-4">
+          <input class="input grow" id="meal-custom" placeholder="یا نام دلخواه…">
+          <button class="btn btn--secondary" id="meal-custom-add">افزودن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: گزینه‌های وعده ============ -->
+  <div class="sheet" id="sheet-meal-menu" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="mm-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title" id="mm-title"></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="menu">
+          <button class="menu__item" id="mm-copy"><span class="row__icon"><svg class="i"><use href="#i-copy"></use></svg></span><span class="grow">تکرار این وعده<small>مثلاً میان‌وعده‌ی دوم مشابه</small></span></button>
+          <button class="menu__item menu__item--danger" id="mm-del"><span class="row__icon"><svg class="i"><use href="#i-trash"></use></svg></span><span class="grow">حذف وعده</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: گزینه‌های برنامه ============ -->
+  <div class="sheet" id="sheet-program" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="گزینه‌های برنامه">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title">برنامه‌ی غذایی</div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="menu">
+          <a class="menu__item" href="templates.html#diet"><span class="row__icon row__icon--accent"><svg class="i"><use href="#i-layers"></use></svg></span><span class="grow">شروع از قالب غذایی</span></a>
+          <button class="menu__item" data-act="save-tpl"><span class="row__icon"><svg class="i"><use href="#i-star"></use></svg></span><span class="grow">ذخیره به‌عنوان قالب</span></button>
+          <a class="menu__item" href="../student/print.html"><span class="row__icon"><svg class="i"><use href="#i-file"></use></svg></span><span class="grow">پیش‌نمایش PDF</span></a>
+          <button class="menu__item" data-act="reset-demo"><span class="row__icon"><svg class="i"><use href="#i-refresh"></use></svg></span><span class="grow">بازنشانی داده‌ی دمو</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: تحویل ============ -->
+  <div class="sheet" id="sheet-deliver" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="تحویل برنامه">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title">تحویل برنامه به شاگرد<div class="sheet__sub">برنامه‌ی تمرینی و غذایی با هم تحویل می‌شوند</div></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="menu">
+          <button class="menu__item" data-toast="لینک برای ارسال آماده شد"><span class="row__icon row__icon--accent"><svg class="i"><use href="#i-share"></use></svg></span><span class="grow">ارسال در واتساپ / تلگرام</span></button>
+          <button class="menu__item" data-toast="پیامک برای شاگرد ارسال شد"><span class="row__icon"><svg class="i"><use href="#i-message"></use></svg></span><span class="grow">ارسال پیامک</span></button>
+          <a class="menu__item" href="../student/print.html"><span class="row__icon"><svg class="i"><use href="#i-download"></use></svg></span><span class="grow">دانلود PDF</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/program-render.js"></script>
+  <script src="../assets/js/pages/diet.js"></script>
+</body>
+</html>

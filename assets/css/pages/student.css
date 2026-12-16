@@ -1,0 +1,63 @@
+/* =============================================================
+   پنل شاگرد — ساده، انگیزه‌بخش، فقط‌خواندنی
+   ردیف حرکت و وعده از builder.css می‌آیند.
+   ============================================================= */
+
+.st-hello { margin: var(--s-2) 0 var(--s-4); }
+.st-hello__title { font-size: var(--fs-2xl); }
+.st-hello__coach { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+.st-hello__coach .i { width: 15px; height: 15px; color: var(--ok); }
+
+/* ---------- کارت امروز ---------- */
+.today {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-5) var(--s-5);
+  margin-bottom: var(--s-5);
+  border-radius: var(--r-xl);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.today::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -40px;
+  bottom: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 28px solid rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+.today__label { font-size: var(--fs-sm); font-weight: var(--fw-heavy); opacity: .8; }
+.today__title { font-size: var(--fs-4xl); font-weight: var(--fw-black); line-height: 1.15; }
+.today__meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+.today__meta span { display: inline-flex; align-items: center; gap: 6px; }
+.today__meta .i { width: 16px; height: 16px; }
+.today .btn { justify-self: start; margin-top: var(--s-3); background: var(--accent-ink); color: var(--accent); position: relative; z-index: 1; }
+[data-theme="light"] .today .btn { background: #fff; color: var(--accent); }
+.today--rest { background: var(--surface); color: var(--text); border: 1px solid var(--line); background-image: var(--hatch); }
+.today--rest .today__label { color: var(--muted); opacity: 1; }
+
+/* ---------- یادداشت مربی ---------- */
+.coach-note {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  margin-bottom: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  line-height: 1.9;
+}
+.coach-note b { display: block; font-size: var(--fs-xs); color: var(--muted); }
+
+.st-dayhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin: var(--s-2) 0 var(--s-3); }
+.st-dayhead h2 { font-size: var(--fs-xl); }
+
+/* ---------- کارت مربی ---------- */
+.coach-card { display: flex; align-items: center; gap: var(--s-3); }
+.coach-card__name { font-weight: var(--fw-black); }

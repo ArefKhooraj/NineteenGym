@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>قالب‌ها — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+</head>
+<body class="app" data-shell="coach" data-page="templates">
+
+  <main class="page page--wide">
+    <div class="page-head page-head--row">
+      <div>
+        <h1 class="page-head__title">قالب‌های من</h1>
+        <div class="page-head__sub">یک بار بسازید، برای ده‌ها شاگرد استفاده کنید</div>
+      </div>
+      <a class="btn btn--primary btn--sm" href="training.html"><svg class="i"><use href="#i-plus"></use></svg>قالب جدید</a>
+    </div>
+
+    <div class="seg mb-4" data-tabs role="tablist" style="max-width:420px">
+      <button class="seg__btn is-on" data-tab="#tpl-training" role="tab"><svg class="i"><use href="#i-dumbbell"></use></svg>تمرینی</button>
+      <button class="seg__btn" data-tab="#tpl-diet" role="tab"><svg class="i"><use href="#i-utensils"></use></svg>غذایی</button>
+    </div>
+
+    <div class="tpls" id="tpl-training"></div>
+    <div class="tpls" id="tpl-diet" hidden></div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    (function () {
+      var GP = window.GP, esc = GP.esc, icon = GP.icon, fa = GP.fa;
+      function card(t) {
+        var training = t.type === 'training';
+        var tags = [t.meta, t.level, t.goal].filter(Boolean).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('');
+        return '<article class="panel tpl">' +
+          '<div class="tpl__head"><span class="row__icon row__icon--accent">' + icon(training ? 'dumbbell' : 'utensils') + '</span>' +
+          '<div class="grow"><div class="tpl__name">' + esc(t.name) + '</div><div class="tpl__meta">' + fa(t.used) + ' بار استفاده شده</div></div>' +
+          '<button class="icon-btn icon-btn--sm" aria-label="گزینه‌ها">' + icon('more') + '</button></div>' +
+          '<div class="tpl__tags">' + tags + '</div>' +
+          '<div class="tpl__foot"><a class="btn btn--secondary btn--sm" href="' + (training ? 'training.html' : 'diet.html') + '">' + icon('eye') + 'مشاهده و ویرایش</a>' +
+          '<a class="btn btn--primary btn--sm" href="students.html">' + icon('send') + 'برای شاگرد</a></div></article>';
+      }
+      GP.$('#tpl-training').innerHTML = GP.TEMPLATES.filter(function (t) { return t.type === 'training'; }).map(card).join('');
+      GP.$('#tpl-diet').innerHTML = GP.TEMPLATES.filter(function (t) { return t.type === 'diet'; }).map(card).join('');
+      if (location.hash === '#diet') GP.$('[data-tab="#tpl-diet"]').click();
+    })();
+  </script>
+</body>
+</html>

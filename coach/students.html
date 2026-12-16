@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>شاگردان — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+</head>
+<body class="app" data-shell="coach" data-page="students">
+
+  <main class="page page--wide">
+    <div class="page-head page-head--row">
+      <div>
+        <h1 class="page-head__title">شاگردان</h1>
+        <div class="page-head__sub" id="count"></div>
+      </div>
+      <a class="btn btn--primary btn--sm" href="student-new.html"><svg class="i"><use href="#i-user-plus"></use></svg>شاگرد جدید</a>
+    </div>
+
+    <div class="list-tools">
+      <div class="input-wrap">
+        <svg class="i"><use href="#i-search"></use></svg>
+        <input class="input" type="search" placeholder="جست‌وجوی نام، هدف یا شماره…" data-filter="#student-list" aria-label="جست‌وجوی شاگرد">
+      </div>
+      <div class="chips chips--scroll" data-chips="single" data-filter-chips="#student-list">
+        <button class="chip is-on" data-filter-value="">همه</button>
+        <button class="chip" data-filter-value="waiting">منتظر برنامه</button>
+        <button class="chip" data-filter-value="ending">رو به پایان</button>
+        <button class="chip" data-filter-value="nodiet">بدون غذایی</button>
+        <button class="chip" data-filter-value="active">فعال</button>
+      </div>
+    </div>
+
+    <div class="list" id="student-list">
+      <div class="empty" data-filter-empty="#student-list" hidden style="border:0">
+        <div class="empty__icon"><svg class="i i--lg"><use href="#i-search"></use></svg></div>
+        <div class="empty__title">شاگردی پیدا نشد</div>
+        <p class="empty__text">نام را جور دیگری بنویسید یا فیلتر را بردارید.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/students.js"></script>
+</body>
+</html>

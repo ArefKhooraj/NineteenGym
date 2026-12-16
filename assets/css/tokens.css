@@ -1,0 +1,148 @@
+/* =============================================================
+   توکن‌های طراحی
+   تنها جایی که رنگ، اندازه‌ی فونت، فاصله، گردی گوشه و سایه تعریف
+   می‌شود. بقیه‌ی فایل‌ها فقط از این متغیرها استفاده می‌کنند.
+   ============================================================= */
+
+:root {
+  /* ---------- تایپوگرافی ---------- */
+  --font: "Vazirmatn", "Vazir", Tahoma, system-ui, sans-serif;
+
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13.5px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 30px;
+  --fs-4xl: 40px;
+  --fs-5xl: 56px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+  --fw-black: 900;
+
+  /* ---------- فاصله‌ها (مضرب ۴) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* ---------- گردی گوشه‌ها ---------- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* ---------- اندازه‌های ثابت ---------- */
+  --tap: 48px;          /* حداقل هدف لمسی */
+  --tap-sm: 40px;
+  --topbar-h: 60px;
+  --tabbar-h: 68px;
+  --content-w: 760px;   /* صفحات کاری: سازنده‌ی برنامه، فرم‌ها */
+  --wide-w: 1120px;     /* صفحات فهرستی و لندینگ */
+
+  /* ---------- حرکت ---------- */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur: .22s;
+
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  /* ---------- رنگ ماکروها (در هر دو تم یکسان) ---------- */
+  --c-protein: #ff6b35;
+  --c-carb: #f2b632;
+  --c-fat: #6fa8ff;
+}
+
+/* =============================================================
+   تم تیره — پیش‌فرض
+   زغالی گرم، نه خاکستری سرد. رنگ تأکیدی: نارنجی آتشی.
+   ============================================================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d0c0b;
+  --bg-elev: #151311;
+  --surface: #1a1816;
+  --surface-2: #24211e;
+  --surface-3: #302c28;
+
+  --line: #2c2825;
+  --line-strong: #403a35;
+
+  --text: #f6f1eb;
+  --text-2: #cbc2b8;
+  --muted: #8f867c;
+
+  --accent: #ff5b1f;
+  --accent-hover: #ff7442;
+  --accent-ink: #1c0900;            /* متن روی رنگ تأکیدی */
+  --accent-soft: rgba(255, 91, 31, .14);
+  --accent-line: rgba(255, 91, 31, .45);
+
+  --ok: #3fd08f;
+  --ok-soft: rgba(63, 208, 143, .14);
+  --warn: #f5b83d;
+  --warn-soft: rgba(245, 184, 61, .15);
+  --danger: #ff4f60;
+  --danger-soft: rgba(255, 79, 96, .14);
+  --info: #5eaaff;
+  --info-soft: rgba(94, 170, 255, .14);
+
+  --shadow-1: 0 10px 30px rgba(0, 0, 0, .35);
+  --shadow-sheet: 0 -16px 48px rgba(0, 0, 0, .55);
+  --backdrop: rgba(6, 5, 4, .66);
+  --hatch: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(255, 255, 255, .035) 9px 18px);
+}
+
+/* =============================================================
+   تم روشن
+   ============================================================= */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f0ea;
+  --bg-elev: #fbf9f6;
+  --surface: #ffffff;
+  --surface-2: #f0ebe4;
+  --surface-3: #e5ded4;
+
+  --line: #e5ddd2;
+  --line-strong: #cfc4b6;
+
+  --text: #1a1512;
+  --text-2: #4a423b;
+  --muted: #7a7066;
+
+  --accent: #e2470b;
+  --accent-hover: #f2561a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(226, 71, 11, .1);
+  --accent-line: rgba(226, 71, 11, .4);
+
+  --ok: #13a565;
+  --ok-soft: rgba(19, 165, 101, .11);
+  --warn: #c98a00;
+  --warn-soft: rgba(201, 138, 0, .12);
+  --danger: #e0263a;
+  --danger-soft: rgba(224, 38, 58, .1);
+  --info: #2a7de1;
+  --info-soft: rgba(42, 125, 225, .1);
+
+  --shadow-1: 0 10px 30px rgba(60, 40, 20, .08);
+  --shadow-sheet: 0 -16px 48px rgba(40, 25, 10, .18);
+  --backdrop: rgba(30, 22, 15, .45);
+  --hatch: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(0, 0, 0, .035) 9px 18px);
+}

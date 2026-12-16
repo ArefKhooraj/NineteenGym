@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>علی رضایی — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+</head>
+<body class="app" data-shell="coach" data-page="students">
+
+  <main class="page">
+    <a class="btn btn--ghost btn--sm" href="students.html" style="margin-inline-start:-12px"><svg class="i"><use href="#i-back"></use></svg>شاگردان</a>
+
+    <!-- ============ سربرگ شاگرد ============ -->
+    <div class="p-hero">
+      <span class="avatar avatar--xl" data-tone="1">ع&zwnj;ر</span>
+      <div class="grow">
+        <h1 class="p-hero__name">علی رضایی</h1>
+        <div class="p-hero__meta">۲۸ ساله · مرد · عضو از ۱۴۰۵/۰۷/۰۲</div>
+        <div class="row-flex wrap mt-2">
+          <span class="pill pill--warn">BMI ۲۹ · اضافه وزن</span>
+          <span class="pill pill--ok"><span class="pill__dot"></span>برنامه فعال</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-actions">
+      <a class="btn btn--secondary btn--sm" href="tel:09123456789"><svg class="i"><use href="#i-phone"></use></svg>تماس</a>
+      <a class="btn btn--secondary btn--sm" href="sms:09123456789"><svg class="i"><use href="#i-message"></use></svg>پیام</a>
+      <a class="btn btn--secondary btn--sm" href="student-new.html"><svg class="i"><use href="#i-edit"></use></svg>ویرایش</a>
+    </div>
+
+    <div class="seg mb-4" data-tabs role="tablist">
+      <button class="seg__btn is-on" data-tab="#tab-programs" role="tab" aria-selected="true">برنامه‌ها</button>
+      <button class="seg__btn" data-tab="#tab-body" role="tab" aria-selected="false">مشخصات بدنی</button>
+      <button class="seg__btn" data-tab="#tab-history" role="tab" aria-selected="false">سوابق</button>
+    </div>
+
+    <!-- ============ برنامه‌ها ============ -->
+    <section id="tab-programs" role="tabpanel">
+      <div class="period">
+        <div class="period__top">
+          <div>
+            <div class="period__title">دوره ۲ — چربی‌سوزی</div>
+            <div class="period__dates">۱۴۰۵/۰۹/۱۵ تا ۱۴۰۵/۱۰/۱۵</div>
+          </div>
+          <span class="pill pill--ok"><svg class="i"><use href="#i-eye"></use></svg>شاگرد دید</span>
+        </div>
+        <div class="period__progress">
+          <span>روز ۱۰ از ۳۰</span>
+          <div class="bar"><i style="--v:33%"></i></div>
+          <span>۲۰ روز مانده</span>
+        </div>
+
+        <div class="tiles">
+          <a class="tile" href="training.html">
+            <div class="tile__head"><span class="row__icon row__icon--accent"><svg class="i"><use href="#i-dumbbell"></use></svg></span><svg class="i"><use href="#i-chevron-left"></use></svg></div>
+            <div class="tile__title">برنامه‌ی تمرینی</div>
+            <div class="tile__meta">۴ روز تمرین · ۲۶ حرکت · ۴ سوپرست</div>
+          </a>
+          <a class="tile" href="diet.html">
+            <div class="tile__head"><span class="row__icon row__icon--accent"><svg class="i"><use href="#i-utensils"></use></svg></span><svg class="i"><use href="#i-chevron-left"></use></svg></div>
+            <div class="tile__title">برنامه‌ی غذایی</div>
+            <div class="tile__meta">۲٬۲۰۰ کالری · ۶ وعده</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-4">
+        <a class="btn btn--secondary" href="../student/print.html"><svg class="i"><use href="#i-file"></use></svg>PDF برنامه</a>
+        <button class="btn btn--secondary" data-toast="لینک برنامه برای علی ارسال شد"><svg class="i"><use href="#i-send"></use></svg>ارسال دوباره</button>
+      </div>
+
+      <div class="section-head"><h2>دوره‌ی بعد</h2></div>
+      <div class="list">
+        <a class="row" href="training.html">
+          <span class="row__icon"><svg class="i"><use href="#i-copy"></use></svg></span>
+          <div class="row__main"><div class="row__title">ادامه از همین دوره</div><div class="row__sub">برنامه کپی می‌شود، فقط تغییرات را اعمال کنید</div></div>
+          <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+        </a>
+        <a class="row" href="templates.html">
+          <span class="row__icon"><svg class="i"><use href="#i-layers"></use></svg></span>
+          <div class="row__main"><div class="row__title">شروع از قالب</div><div class="row__sub">یکی از ۷ قالب آماده‌ی شما</div></div>
+          <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ مشخصات بدنی ============ -->
+    <section id="tab-body" role="tabpanel" hidden>
+      <div class="metrics">
+        <div class="metric"><div class="metric__label">قد</div><div class="metric__val">۱۷۸ <small>سانت</small></div></div>
+        <div class="metric"><div class="metric__label">وزن</div><div class="metric__val">۹۲ <small>کیلو</small></div><div class="metric__delta">۴− از شروع</div></div>
+        <div class="metric"><div class="metric__label">BMI</div><div class="metric__val tone-warn">۲۹</div></div>
+        <div class="metric"><div class="metric__label">وزن سالم</div><div class="metric__val">۵۹–۷۹ <small>کیلو</small></div></div>
+      </div>
+
+      <div class="panel mt-4">
+        <div class="bmi-scale">
+          <div class="bmi-scale__marker" style="--pos:56%">۲۹</div>
+          <div class="bmi-scale__track"><span></span><span></span><span></span><span></span></div>
+          <div class="bmi-scale__legend"><span>کمبود</span><span>نرمال</span><span>اضافه</span><span>چاقی</span></div>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>اطلاعات</h2></div>
+      <div class="list kv">
+        <div class="kv__row"><span class="kv__key">هدف</span><span class="kv__val">کاهش چربی و حفظ عضله</span></div>
+        <div class="kv__row"><span class="kv__key">سابقه</span><span class="kv__val">متوسط · ۲ سال سابقه</span></div>
+        <div class="kv__row"><span class="kv__key">محدودیت</span><span class="kv__val kv__val--warn">کمردرد خفیف (فتق دیسک L5)</span></div>
+        <div class="kv__row"><span class="kv__key">موبایل</span><span class="kv__val">۰۹۱۲ ۳۴۵ ۶۷۸۹</span></div>
+        <div class="kv__row"><span class="kv__key">عضویت</span><span class="kv__val">۱۴۰۵/۰۷/۰۲</span></div>
+      </div>
+
+      <div class="section-head"><h2>عکس‌های بدن</h2><span class="tiny muted">۱۴۰۵/۰۹/۱۵</span></div>
+      <div class="photos">
+        <div class="photo"><span class="photo__label">روبه‌رو</span></div>
+        <div class="photo"><span class="photo__label">جانبی</span></div>
+        <div class="photo"><span class="photo__label">پشت</span></div>
+      </div>
+    </section>
+
+    <!-- ============ سوابق ============ -->
+    <section id="tab-history" role="tabpanel" hidden>
+      <div class="list">
+        <div class="row">
+          <span class="row__icon row__icon--accent"><svg class="i"><use href="#i-flame"></use></svg></span>
+          <div class="row__main"><div class="row__title">دوره ۲ — چربی‌سوزی</div><div class="row__sub">۱۴۰۵/۰۹/۱۵ تا ۱۴۰۵/۱۰/۱۵ · در حال اجرا</div></div>
+          <span class="pill pill--ok">فعلی</span>
+        </div>
+        <a class="row" href="../student/print.html">
+          <span class="row__icon"><svg class="i"><use href="#i-dumbbell"></use></svg></span>
+          <div class="row__main"><div class="row__title">دوره ۱ — آماده‌سازی</div><div class="row__sub">۱۴۰۵/۰۸/۱۰ تا ۱۴۰۵/۰۹/۱۰ · وزن ۹۶ ← ۹۳</div></div>
+          <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+        </a>
+      </div>
+      <p class="hint mt-4">هر دوره بعد از پایان به‌عنوان سابقه می‌ماند و PDF آن همیشه در دسترس است.</p>
+    </section>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+</body>
+</html>

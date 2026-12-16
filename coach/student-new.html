@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>شاگرد جدید — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+</head>
+<body class="app app--task">
+
+  <header class="topbar topbar--task">
+    <a class="icon-btn" href="students.html" aria-label="بازگشت"><svg class="i"><use href="#i-x"></use></svg></a>
+    <div class="topbar__heading"><div class="topbar__title">شاگرد جدید</div></div>
+    <button class="icon-btn" data-theme-toggle aria-label="تغییر تم"><svg class="i only-dark"><use href="#i-sun"></use></svg><svg class="i only-light"><use href="#i-moon"></use></svg></button>
+  </header>
+
+  <main class="page">
+    <div class="seg mb-4" data-tabs role="tablist">
+      <button class="seg__btn is-on" data-tab="#mode-self" role="tab" aria-selected="true"><svg class="i"><use href="#i-edit"></use></svg>خودم وارد می‌کنم</button>
+      <button class="seg__btn" data-tab="#mode-invite" role="tab" aria-selected="false"><svg class="i"><use href="#i-link"></use></svg>شاگرد پر کند</button>
+    </div>
+
+    <!-- ============ حالت ۱: مربی وارد می‌کند ============ -->
+    <form class="form" id="mode-self" onsubmit="return false">
+      <div class="field">
+        <label class="label" for="f-name">نام و نام خانوادگی</label>
+        <input class="input input--lg" id="f-name" placeholder="مثلاً نگار احمدی" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label class="label" for="f-phone">موبایل</label>
+        <input class="input ltr" id="f-phone" type="tel" inputmode="numeric" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" style="text-align:right">
+        <span class="hint">شاگرد با همین شماره وارد پنلش می‌شود و برنامه را می‌بیند.</span>
+      </div>
+
+      <div class="field">
+        <span class="label">جنسیت</span>
+        <div class="seg" data-tabs>
+          <button class="seg__btn is-on" type="button" data-tab="" data-sex="مرد">مرد</button>
+          <button class="seg__btn" type="button" data-tab="" data-sex="زن">زن</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">سن، قد و وزن</span>
+        <div class="grid-3">
+          <div class="input-wrap"><input class="input" id="f-age" inputmode="numeric" value="۲۱" aria-label="سن"><span class="input-wrap__suffix">سال</span></div>
+          <div class="input-wrap"><input class="input" id="f-h" inputmode="numeric" value="۱۶۰" aria-label="قد"><span class="input-wrap__suffix">cm</span></div>
+          <div class="input-wrap"><input class="input" id="f-w" inputmode="decimal" value="۴۵" aria-label="وزن"><span class="input-wrap__suffix">kg</span></div>
+        </div>
+      </div>
+
+      <!-- BMI زنده -->
+      <div class="bmi-live" aria-live="polite">
+        <div>
+          <div class="bmi-live__num" id="bmi-num">۱۷٫۶</div>
+          <div class="tiny muted" style="text-align:center">BMI</div>
+        </div>
+        <div class="bmi-scale">
+          <div class="bmi-scale__marker" id="bmi-marker" style="--pos:10%"><span id="bmi-label">کمبود وزن</span></div>
+          <div class="bmi-scale__track"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">هدف</span>
+        <div class="chips" data-chips="single">
+          <button class="chip chip--accent" type="button">کاهش چربی</button>
+          <button class="chip chip--accent" type="button">عضله‌سازی</button>
+          <button class="chip chip--accent is-on" type="button">افزایش وزن</button>
+          <button class="chip chip--accent" type="button">تناسب اندام</button>
+          <button class="chip chip--accent" type="button">افزایش قدرت</button>
+          <button class="chip chip--accent" type="button">آمادگی مسابقه</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">سابقه‌ی تمرین</span>
+        <div class="chips" data-chips="single">
+          <button class="chip chip--accent is-on" type="button">تازه‌کار</button>
+          <button class="chip chip--accent" type="button">زیر ۶ ماه</button>
+          <button class="chip chip--accent" type="button">۶ ماه تا ۲ سال</button>
+          <button class="chip chip--accent" type="button">بیش از ۲ سال</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="f-limit">بیماری، آسیب یا محدودیت</label>
+        <div class="chips" data-chips="multi">
+          <button class="chip" type="button">کمردرد</button>
+          <button class="chip" type="button">زانودرد</button>
+          <button class="chip" type="button">آسیب شانه</button>
+          <button class="chip" type="button">دیابت</button>
+          <button class="chip" type="button">فشار خون</button>
+        </div>
+        <textarea class="textarea" id="f-limit" placeholder="توضیح بیشتر… (اختیاری)"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="label">عکس‌های بدن <span class="muted">(اختیاری)</span></span>
+        <div class="photos">
+          <label class="photo photo--upload"><input type="file" accept="image/*" hidden><svg class="i"><use href="#i-camera"></use></svg>روبه‌رو</label>
+          <label class="photo photo--upload"><input type="file" accept="image/*" hidden><svg class="i"><use href="#i-camera"></use></svg>جانبی</label>
+          <label class="photo photo--upload"><input type="file" accept="image/*" hidden><svg class="i"><use href="#i-camera"></use></svg>پشت</label>
+        </div>
+      </div>
+    </form>
+
+    <!-- ============ حالت ۲: لینک برای شاگرد ============ -->
+    <section id="mode-invite" hidden>
+      <div class="invite">
+        <div class="invite__title">شاگرد خودش اطلاعاتش را وارد کند</div>
+        <p class="small text-2 mt-2">لینک را بفرستید. شاگرد ثبت‌نام می‌کند، قد و وزن و عکس‌ها و سوابقش را وارد می‌کند و مستقیم در لیست «منتظر برنامه» شما قرار می‌گیرد. BMI را سیستم خودش حساب می‌کند.</p>
+        <div class="invite__link">
+          <span>gymplan.ir/c/reza-kazemi</span>
+          <button class="btn btn--primary btn--sm" data-toast="لینک دعوت کپی شد"><svg class="i"><use href="#i-copy"></use></svg>کپی</button>
+        </div>
+      </div>
+
+      <div class="field mt-6">
+        <label class="label" for="inv-phone">یا مستقیم پیامک کنید</label>
+        <div class="row-flex">
+          <input class="input grow ltr" id="inv-phone" type="tel" inputmode="numeric" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" style="text-align:right">
+          <button class="btn btn--secondary" data-toast="لینک ثبت‌نام پیامک شد"><svg class="i"><use href="#i-send"></use></svg>ارسال</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="action-bar">
+    <div class="action-bar__inner">
+      <a class="btn btn--primary btn--lg" href="training.html"><svg class="i"><use href="#i-check"></use></svg>ذخیره و نوشتن برنامه</a>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    /* BMI زنده: با تایپ قد و وزن (فارسی یا لاتین) به‌روز می‌شود */
+    (function () {
+      var GP = window.GP, $ = GP.$;
+      var toEn = function (s) { return String(s).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace('٫', '.'); };
+      function update() {
+        var h = +toEn($('#f-h').value), w = +toEn($('#f-w').value);
+        if (!h || !w) return;
+        var v = GP.bmi(h, w), info = GP.bmiInfo(v);
+        $('#bmi-num').textContent = GP.fa(v);
+        $('#bmi-num').className = 'bmi-live__num tone-' + info.tone;
+        $('#bmi-label').textContent = info.label;
+        $('#bmi-marker').style.setProperty('--pos', info.pos + '%');
+      }
+      ['#f-h', '#f-w'].forEach(function (s) { $(s).addEventListener('input', update); });
+      update();
+    })();
+  </script>
+</body>
+</html>

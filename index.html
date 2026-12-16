@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>جیم‌پلن — برنامه‌ی شاگردهایت را در ۳ دقیقه با گوشی بنویس</title>
+  <meta name="description" content="ابزار مربی‌های بدنسازی برای نوشتن برنامه‌ی تمرینی و غذایی با گوشی، محاسبه‌ی خودکار BMI و کالری، و تحویل PDF به شاگرد.">
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/builder.css">
+  <link rel="stylesheet" href="assets/css/pages/landing.css">
+</head>
+<body class="app app--bare">
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg class="i"><use href="#i-logo"></use></svg></span>جیم‌پلن</a>
+    <span class="topbar__spacer"></span>
+    <div class="row-flex lp-nav">
+      <button class="icon-btn" data-theme-toggle aria-label="تغییر تم"><svg class="i only-dark"><use href="#i-sun"></use></svg><svg class="i only-light"><use href="#i-moon"></use></svg></button>
+      <a class="btn btn--ghost btn--sm" href="auth/login.html">ورود</a>
+      <a class="btn btn--primary btn--sm" href="auth/signup.html">شروع رایگان</a>
+    </div>
+  </header>
+
+  <!-- ============ هیرو ============ -->
+  <section class="hero">
+    <div class="hero__grid">
+      <div>
+        <h1 class="hero__title">برنامه‌ی شاگردهایت را <em>وسط باشگاه</em>، با گوشی بنویس.</h1>
+        <p class="hero__lead">نه دفترچه، نه عکس کاغذ در واتساپ. حرکت‌ها را انتخاب کن، ست و تکرار را با یک لمس بده، کالری را سیستم حساب می‌کند و شاگرد برنامه و PDF مرتبش را تحویل می‌گیرد.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="auth/signup.html">برای مربی‌ها — رایگان شروع کن</a>
+          <a class="btn btn--outline btn--lg" href="auth/login.html">شاگردم، برنامه‌ام را ببینم</a>
+        </div>
+        <div class="hero__proof">
+          <span><svg class="i"><use href="#i-check"></use></svg>رایگان تا ۱۰ شاگرد</span>
+          <span><svg class="i"><use href="#i-check"></use></svg>بدون نصب، روی هر گوشی</span>
+          <span><svg class="i"><use href="#i-check"></use></svg>تقویم و اعداد فارسی</span>
+        </div>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__title">سینه و پشت‌بازو</div>
+          <div class="phone__sub">شنبه · علی رضایی</div>
+          <div class="ex ex--readonly"><span class="ex__idx">۱</span><div class="ex__body"><div class="ex__name">پرس سینه هالتر</div><div class="ex__meta"><span class="tag">سینه</span><span>هالتر</span></div></div><div class="dose"><b>۴</b><i>×</i><b>۱۰</b></div></div>
+          <section class="ss">
+            <header class="ss__head"><svg class="i"><use href="#i-link"></use></svg>سوپرست ۲</header>
+            <div class="ex ex--readonly"><span class="ex__idx">A</span><div class="ex__body"><div class="ex__name">پرس بالاسینه دمبل</div><div class="ex__meta"><span class="tag">سینه</span></div></div><div class="dose"><b>۳</b><i>×</i><b>۱۲</b></div></div>
+            <div class="ex ex--readonly"><span class="ex__idx">B</span><div class="ex__body"><div class="ex__name">قفسه سینه دمبل</div><div class="ex__meta"><span class="tag">سینه</span></div></div><div class="dose"><b>۳</b><i>×</i><b>۱۵</b></div></div>
+          </section>
+          <div class="ex ex--readonly"><span class="ex__idx">۳</span><div class="ex__body"><div class="ex__name">پشت‌بازو سیم‌کش</div><div class="ex__note"><svg class="i"><use href="#i-zap"></use></svg>ست آخر دراپ ست</div></div><div class="dose"><b>۴</b><i>×</i><b>۱۲</b></div></div>
+        </div>
+        <div class="phone__badge"><svg class="i"><use href="#i-flame"></use></svg>۲٬۲۰۰ کالری · خودکار</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ قابلیت‌ها ============ -->
+  <section class="lp-section" id="features">
+    <div class="lp-wrap">
+      <div class="lp-eyebrow">برای مربی ساخته شده</div>
+      <h2 class="lp-h2">هر چیزی که روی کاغذ می‌نوشتی، سریع‌تر.</h2>
+
+      <div class="features">
+        <div class="feature feature--big">
+          <span class="row__icon"><svg class="i"><use href="#i-zap"></use></svg></span>
+          <div class="feature__stat">۳ دقیقه</div>
+          <div class="feature__title">یک برنامه‌ی کامل هفتگی</div>
+          <p class="feature__text">چند حرکت را با هم انتخاب کن، ست و تکرار پیش‌فرض خودت خودکار می‌نشیند، روزهای مشابه را با یک لمس کپی کن، یا از قالب‌های خودت شروع کن.</p>
+        </div>
+        <div class="feature">
+          <span class="row__icon row__icon--accent"><svg class="i"><use href="#i-link"></use></svg></span>
+          <div class="feature__title">سوپرست، تری‌ست، جاینت‌ست</div>
+          <p class="feature__text">حرکت‌ها را انتخاب کن و «سوپرست کن» را بزن. هر عضو ست و تکرار خودش را دارد.</p>
+        </div>
+        <div class="feature">
+          <span class="row__icon row__icon--accent"><svg class="i"><use href="#i-flame"></use></svg></span>
+          <div class="feature__title">کالری و ماکرو خودکار</div>
+          <p class="feature__text">«۶ قاشق برنج» بنویس؛ سیستم به گرم تبدیل می‌کند و می‌گوید تا هدف روزانه چقدر مانده.</p>
+        </div>
+        <div class="feature">
+          <span class="row__icon row__icon--accent"><svg class="i"><use href="#i-activity"></use></svg></span>
+          <div class="feature__title">BMI و کالری پیشنهادی</div>
+          <p class="feature__text">از قد، وزن، سن و هدف شاگرد، BMI و کالری هدف خودکار حساب می‌شود.</p>
+        </div>
+        <div class="feature">
+          <span class="row__icon row__icon--accent"><svg class="i"><use href="#i-file"></use></svg></span>
+          <div class="feature__title">PDF مرتب با نام تو</div>
+          <p class="feature__text">شاگرد برنامه را در پنلش می‌بیند و یک PDF تمیز برای چاپ یا نگه‌داشتن دانلود می‌کند.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ جریان کار ============ -->
+  <section class="lp-section" style="padding-top:0">
+    <div class="lp-wrap">
+      <div class="lp-eyebrow">چطور کار می‌کند</div>
+      <h2 class="lp-h2">از ثبت شاگرد تا تحویل برنامه</h2>
+      <div class="steps">
+        <div class="step"><div><div class="step__title">شاگرد را اضافه کن</div><p class="step__text">خودت وارد کن یا لینک دعوت بفرست تا خودش قد، وزن، عکس و سوابقش را پر کند.</p></div></div>
+        <div class="step"><div><div class="step__title">برنامه بنویس</div><p class="step__text">تمرینی و غذایی، از صفر یا از قالب. همه‌چیز خودکار ذخیره می‌شود.</p></div></div>
+        <div class="step"><div><div class="step__title">تحویل بده</div><p class="step__text">با یک لمس لینک برنامه را در واتساپ، تلگرام یا پیامک بفرست.</p></div></div>
+        <div class="step"><div><div class="step__title">شاگرد اجرا کند</div><p class="step__text">تمرین امروز را می‌بیند و PDF برنامه را دانلود می‌کند.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ برای مربی / برای شاگرد ============ -->
+  <section class="lp-section" style="padding-top:0">
+    <div class="lp-wrap">
+      <div class="roles">
+        <div class="role">
+          <span class="pill pill--accent">مربی</span>
+          <div class="role__title mt-2">همه‌ی شاگردهایت، یک‌جا</div>
+          <ul>
+            <li><svg class="i"><use href="#i-check"></use></svg>می‌بینی چه کسی منتظر برنامه است و دوره‌ی چه کسی تمام می‌شود</li>
+            <li><svg class="i"><use href="#i-check"></use></svg>قالب‌های خودت را می‌سازی و برای ده‌ها نفر استفاده می‌کنی</li>
+            <li><svg class="i"><use href="#i-check"></use></svg>سوابق هر دوره و عکس‌های بدن شاگرد همیشه در دسترس است</li>
+          </ul>
+          <a class="btn btn--primary" href="auth/signup.html">ثبت‌نام مربی</a>
+        </div>
+        <div class="role">
+          <span class="pill pill--info">شاگرد</span>
+          <div class="role__title mt-2">برنامه‌ات همیشه در جیبت</div>
+          <ul>
+            <li><svg class="i"><use href="#i-check"></use></svg>تمرین امروز، برجسته و آماده، بدون گشتن در چت‌ها</li>
+            <li><svg class="i"><use href="#i-check"></use></svg>برنامه‌ی غذایی با کالری و ماکروی هر وعده</li>
+            <li><svg class="i"><use href="#i-check"></use></svg>PDF برنامه برای چاپ یا نگه‌داشتن</li>
+          </ul>
+          <a class="btn btn--secondary" href="auth/login.html">ورود شاگرد</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ تعرفه ============ -->
+  <section class="lp-section" style="padding-top:0" id="pricing">
+    <div class="lp-wrap">
+      <div class="lp-eyebrow">تعرفه</div>
+      <h2 class="lp-h2">برای شاگردها همیشه رایگان</h2>
+      <div class="prices">
+        <div class="price">
+          <div class="price__name">شروع</div>
+          <div class="price__amount">رایگان</div>
+          <ul><li>تا ۱۰ شاگرد</li><li>برنامه‌ی تمرینی و غذایی</li><li>PDF با واترمارک</li></ul>
+          <a class="btn btn--secondary" href="auth/signup.html">شروع</a>
+        </div>
+        <div class="price price--hot">
+          <div class="row-flex"><span class="price__name grow">حرفه‌ای</span><span class="pill pill--accent">محبوب</span></div>
+          <div class="price__amount">۱۹۰ <small>هزار تومان / ماه</small></div>
+          <ul><li>تا ۶۰ شاگرد</li><li>قالب‌های نامحدود</li><li>PDF با لوگو و نام شما</li></ul>
+          <a class="btn btn--primary" href="auth/signup.html">انتخاب پلن</a>
+        </div>
+        <div class="price">
+          <div class="price__name">باشگاه</div>
+          <div class="price__amount">تماس <small>بگیرید</small></div>
+          <ul><li>چند مربی، یک باشگاه</li><li>شاگردان نامحدود</li><li>گزارش‌های مدیریتی</li></ul>
+          <a class="btn btn--secondary" href="#">تماس با ما</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ سؤالات ============ -->
+  <section class="lp-section" style="padding-top:0">
+    <div class="lp-wrap">
+      <div class="lp-eyebrow">سؤالات پرتکرار</div>
+      <h2 class="lp-h2">قبل از شروع</h2>
+      <div class="faq">
+        <details><summary>شاگرد باید اپ نصب کند؟<svg class="i"><use href="#i-chevron-down"></use></svg></summary><p>نه. شاگرد با شماره‌ی موبایلش وارد سایت می‌شود و برنامه را می‌بیند. می‌تواند آن را به صفحه‌ی اصلی گوشی هم اضافه کند.</p></details>
+        <details><summary>می‌توانم وزنه هم تعیین کنم؟<svg class="i"><use href="#i-chevron-down"></use></svg></summary><p>جیم‌پلن عمداً روی ست، تکرار، استراحت و نکته تمرکز دارد؛ همان چیزی که مربی‌های بدنسازی معمولاً می‌نویسند.</p></details>
+        <details><summary>اگر حرکت یا غذایی در لیست نباشد؟<svg class="i"><use href="#i-chevron-down"></use></svg></summary><p>همان‌جا اسمش را بنویسید و به‌عنوان حرکت یا غذای شخصی شما ذخیره می‌شود.</p></details>
+        <details><summary>کالری‌ها از کجا می‌آیند؟<svg class="i"><use href="#i-chevron-down"></use></svg></summary><p>از جدول ارزش غذایی استاندارد به ازای ۱۰۰ گرم. واحدهایی مثل قاشق و کفگیر به گرم تبدیل و بعد حساب می‌شوند.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" style="padding-top:0">
+    <div class="lp-wrap">
+      <div class="cta-band">
+        <h2>دفترچه را کنار بگذار.</h2>
+        <p class="mt-2">اولین برنامه‌ات را همین امروز با گوشی بنویس.</p>
+        <a class="btn btn--lg" href="auth/signup.html">رایگان شروع کن</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap">
+      <span>© ۱۴۰۵ جیم‌پلن</span>
+      <span><a href="pages.html">فهرست صفحات قالب</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>

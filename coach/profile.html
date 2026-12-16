@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>من — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+</head>
+<body class="app" data-shell="coach" data-page="profile">
+
+  <main class="page">
+    <div class="me-card mt-2">
+      <span class="avatar avatar--xl" data-tone="1">ر&zwnj;ک</span>
+      <div>
+        <h1 class="me-card__name">رضا کاظمی</h1>
+        <div class="muted small">مربی بدنسازی و فیتنس · باشگاه آرنا، تهران</div>
+        <span class="verified mt-2"><svg class="i"><use href="#i-shield"></use></svg>مربی احراز هویت‌شده</span>
+      </div>
+    </div>
+
+    <div class="plan mt-6">
+      <div class="plan__top"><span>پلن رایگان</span><span class="small">۸ از ۱۰ شاگرد</span></div>
+      <div class="bar"><i style="--v:80%"></i></div>
+      <a class="btn btn--primary btn--sm mt-4" href="#">ارتقا به پلن حرفه‌ای</a>
+    </div>
+
+    <div class="section-head"><h2>تنظیمات برنامه‌نویسی</h2></div>
+    <div class="list">
+      <a class="row" href="#">
+        <span class="row__icon"><svg class="i"><use href="#i-sliders"></use></svg></span>
+        <div class="row__main"><div class="row__title">پیش‌فرض حرکت تازه</div><div class="row__sub">۴ ست × ۱۲ تکرار · ۶۰ ثانیه استراحت</div></div>
+        <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+      </a>
+      <a class="row" href="#">
+        <span class="row__icon"><svg class="i"><use href="#i-dumbbell"></use></svg></span>
+        <div class="row__main"><div class="row__title">حرکات شخصی من</div><div class="row__sub">۳ حرکت اضافه‌شده</div></div>
+        <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+      </a>
+      <a class="row" href="#">
+        <span class="row__icon"><svg class="i"><use href="#i-zap"></use></svg></span>
+        <div class="row__main"><div class="row__title">یادداشت‌های آماده</div><div class="row__sub">دراپ ست، رست پاز، تمپو آهسته و…</div></div>
+        <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+      </a>
+      <a class="row" href="#">
+        <span class="row__icon"><svg class="i"><use href="#i-file"></use></svg></span>
+        <div class="row__main"><div class="row__title">سربرگ PDF</div><div class="row__sub">نام، لوگو و شماره‌ی تماس روی برنامه‌ها</div></div>
+        <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+      </a>
+    </div>
+
+    <div class="section-head"><h2>حساب</h2></div>
+    <div class="list">
+      <a class="row" href="#">
+        <span class="row__icon"><svg class="i"><use href="#i-user"></use></svg></span>
+        <div class="row__main"><div class="row__title">اطلاعات پروفایل</div><div class="row__sub">۰۹۱۲ ۱۱۱ ۲۲۳۳</div></div>
+        <svg class="i muted"><use href="#i-chevron-left"></use></svg>
+      </a>
+      <label class="row" style="cursor:pointer">
+        <span class="row__icon"><svg class="i"><use href="#i-moon"></use></svg></span>
+        <div class="row__main"><div class="row__title">تم تیره</div></div>
+        <span class="switch"><input type="checkbox" id="theme-switch"><span class="switch__track"></span></span>
+      </label>
+      <a class="row" href="../auth/login.html">
+        <span class="row__icon"><svg class="i"><use href="#i-logout"></use></svg></span>
+        <div class="row__main"><div class="row__title tone-danger">خروج</div></div>
+      </a>
+    </div>
+
+    <p class="hint mt-6" style="text-align:center">جیم‌پلن · نسخه‌ی قالب ۰٫۱</p>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    (function () {
+      var s = document.getElementById('theme-switch');
+      s.checked = document.documentElement.dataset.theme === 'dark';
+      s.addEventListener('change', function () {
+        if ((document.documentElement.dataset.theme === 'dark') !== s.checked) window.gpToggleTheme();
+      });
+    })();
+  </script>
+</body>
+</html>

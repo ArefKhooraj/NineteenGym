@@ -1,0 +1,107 @@
+/* =============================================================
+   پایه: ریست، تایپوگرافی، ابزارهای کمکی
+   ============================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.is-locked { overflow: hidden; }
+
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.35; font-weight: var(--fw-black); }
+
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* ---------- آیکون‌ها (اسپرایت در icons.js) ---------- */
+.i {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.i--sm { width: 16px; height: 16px; }
+.i--lg { width: 28px; height: 28px; }
+
+/* آیکون خورشید فقط در تم تیره، ماه فقط در روشن */
+[data-theme="dark"] .only-light,
+[data-theme="light"] .only-dark { display: none; }
+
+/* ---------- ابزارهای متنی ---------- */
+.muted { color: var(--muted); }
+.text-2 { color: var(--text-2); }
+.accent { color: var(--accent); }
+.tiny { font-size: var(--fs-xs); }
+.small { font-size: var(--fs-sm); }
+.bold { font-weight: var(--fw-bold); }
+.black { font-weight: var(--fw-black); }
+.nowrap { white-space: nowrap; }
+.ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- ابزارهای چیدمان ---------- */
+.stack { display: grid; gap: var(--s-3); }
+.stack-lg { display: grid; gap: var(--s-6); }
+.row-flex { display: flex; align-items: center; gap: var(--s-2); }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.mt-2 { margin-top: var(--s-2); }
+.mt-4 { margin-top: var(--s-4); }
+.mt-6 { margin-top: var(--s-6); }
+.mb-4 { margin-bottom: var(--s-4); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 959px) { .desktop-only { display: none !important; } }
+@media (min-width: 960px) { .mobile-only { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* رنگ‌های معنادار برای متن */
+.tone-ok { color: var(--ok); }
+.tone-warn { color: var(--warn); }
+.tone-danger { color: var(--danger); }
+.tone-info { color: var(--info); }
+.tone-accent { color: var(--accent); }

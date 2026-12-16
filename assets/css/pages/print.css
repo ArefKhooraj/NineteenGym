@@ -1,0 +1,223 @@
+/* =============================================================
+   PDF برنامه (A4)
+   روی صفحه: پیش‌نمایش کاغذ روی پس‌زمینه‌ی برنامه.
+   در چاپ / ذخیره به PDF: فقط کاغذ، همیشه روشن و کم‌جوهر.
+   ============================================================= */
+
+.print-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.print-toolbar__hint { flex: 1; min-width: 0; font-size: var(--fs-xs); color: var(--muted); }
+
+.paper-wrap { padding: var(--s-4) var(--s-3) var(--s-16); overflow-x: auto; }
+
+/* ---------- کاغذ ---------- */
+.paper {
+  --ink: #1a1512;
+  --ink-2: #5d534a;
+  --ink-3: #8a7f74;
+  --rule: #e7dfd4;
+  --soft: #f7f2ec;
+  --brand: #e2470b;
+  --brand-soft: #fdeee6;
+
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 13mm;
+  background: #fff;
+  color: var(--ink);
+  font-size: 10pt;
+  line-height: 1.7;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- سربرگ ---------- */
+.doc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8mm;
+  padding-bottom: 5mm;
+  border-bottom: 2.5px solid var(--ink);
+}
+.doc-kicker { color: var(--brand); font-size: 9pt; font-weight: 900; }
+.doc-title { font-size: 22pt; font-weight: 900; line-height: 1.25; }
+.doc-period { color: var(--ink-2); font-size: 9.5pt; font-weight: 700; }
+.doc-coach { display: flex; align-items: center; gap: 3mm; text-align: start; }
+.doc-coach__mark {
+  width: 12mm;
+  height: 12mm;
+  display: grid;
+  place-items: center;
+  border-radius: 3mm;
+  background: var(--brand);
+  color: #fff;
+}
+.doc-coach__mark .i { width: 8mm; height: 8mm; }
+.doc-coach__name { font-weight: 900; font-size: 10.5pt; }
+.doc-coach__meta { color: var(--ink-2); font-size: 8.5pt; line-height: 1.6; }
+
+/* ---------- مشخصات شاگرد ---------- */
+.doc-student {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 5mm;
+  border: 1px solid var(--rule);
+  border-radius: 3mm;
+  overflow: hidden;
+}
+.doc-kv { padding: 2.2mm 3.5mm; border-inline-start: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+.doc-kv:nth-child(4n + 1) { border-inline-start: 0; }
+.doc-kv:nth-child(-n + 4) { border-top: 0; }
+.doc-kv--wide { grid-column: span 2; }
+.doc-kv__k { display: block; color: var(--ink-3); font-size: 7.5pt; font-weight: 700; }
+.doc-kv__v { display: block; font-weight: 800; font-size: 10pt; }
+.doc-kv__v--warn { color: #b06d00; }
+
+.doc-note {
+  margin-top: 4mm;
+  padding: 3mm 4mm;
+  border-radius: 3mm;
+  background: var(--soft);
+  font-size: 9pt;
+  line-height: 1.9;
+}
+.doc-note b { color: var(--brand); }
+
+/* ---------- عنوان بخش ---------- */
+.doc-h {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 8mm 0 3mm;
+  font-size: 14pt;
+  font-weight: 900;
+}
+.doc-h::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.doc-h--break { break-before: page; page-break-before: always; margin-top: 0; }
+
+/* ---------- روز تمرین ---------- */
+.doc-day { margin-bottom: 4mm; break-inside: avoid; page-break-inside: avoid; }
+.doc-day__head {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  padding: 1.8mm 3mm;
+  border-radius: 2mm;
+  background: var(--ink);
+  color: #fff;
+}
+.doc-day__name { font-weight: 900; font-size: 10.5pt; }
+.doc-day__title { flex: 1; font-weight: 700; opacity: .85; }
+.doc-day__meta { font-size: 8pt; opacity: .75; }
+.doc-day--rest .doc-day__head { background: var(--soft); color: var(--ink-2); }
+
+.doc-table { width: 100%; border-collapse: collapse; }
+.doc-table th {
+  padding: 1.5mm 2mm;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-align: start;
+}
+.doc-table td {
+  padding: 2mm 2mm;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.doc-table .c-no { width: 8mm; text-align: center; font-weight: 900; color: var(--ink-2); }
+.doc-table .c-name { font-weight: 800; }
+.doc-table .c-name small { display: block; color: var(--ink-3); font-size: 7.5pt; font-weight: 600; }
+.doc-table .c-dose { width: 30mm; font-size: 12.5pt; font-weight: 900; white-space: nowrap; }
+.doc-table .c-rest { width: 18mm; color: var(--ink-2); font-size: 8.5pt; white-space: nowrap; }
+.doc-table .c-note { width: 42mm; color: var(--brand); font-size: 8.5pt; font-weight: 700; }
+.doc-table .c-check { width: 9mm; }
+.doc-table .c-check span { display: inline-block; width: 4mm; height: 4mm; border: 1.2px solid var(--ink-3); border-radius: 1mm; }
+
+/* سوپرست در PDF: نوار رنگی کنار و برچسب */
+.doc-table tr.ss td { background: var(--brand-soft); }
+.doc-table tr.ss td:first-child { box-shadow: inset -1.2mm 0 0 var(--brand); color: var(--brand); }
+.doc-table tr.ss-label td {
+  padding: 1.2mm 2mm 0;
+  border-bottom: 0;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 7.5pt;
+  font-weight: 900;
+}
+.doc-table tr.ss-label td:first-child { box-shadow: inset -1.2mm 0 0 var(--brand); }
+
+/* ---------- تغذیه ---------- */
+.doc-fuel { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5mm; margin-bottom: 4mm; }
+.doc-fuel__cell { padding: 3mm; border: 1px solid var(--rule); border-radius: 2.5mm; }
+.doc-fuel__cell b { display: block; font-size: 16pt; font-weight: 900; line-height: 1.2; }
+.doc-fuel__cell span { color: var(--ink-3); font-size: 8pt; font-weight: 700; }
+.doc-fuel__cell--cal { background: var(--ink); color: #fff; border-color: var(--ink); }
+.doc-fuel__cell--cal span { color: rgba(255, 255, 255, .7); }
+
+.doc-meal { margin-bottom: 3.5mm; break-inside: avoid; page-break-inside: avoid; }
+.doc-meal__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.5mm 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+.doc-meal__name { font-weight: 900; font-size: 10.5pt; }
+.doc-meal__sum { color: var(--ink-2); font-size: 8.5pt; font-weight: 700; }
+.doc-table .c-amt { width: 36mm; }
+.doc-table .c-num { width: 13mm; text-align: center; color: var(--ink-2); font-size: 8.5pt; }
+.doc-table .c-cal { width: 15mm; text-align: center; font-weight: 900; }
+
+/* ---------- پاورقی ---------- */
+.doc-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-top: 8mm;
+  padding-top: 3mm;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 7.5pt;
+}
+
+/* =============================================================
+   چاپ
+   ============================================================= */
+@page {
+  size: A4;
+  margin: 12mm 12mm 14mm;
+  @bottom-center {
+    content: counter(page, persian);
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 8pt;
+    color: #8a7f74;
+  }
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  .print-toolbar { display: none !important; }
+  .paper-wrap { padding: 0; overflow: visible; }
+  .paper { width: auto; min-height: 0; padding: 0; box-shadow: none; }
+}
+
+/* موبایل: کاغذ کوچک‌نمایی می‌شود تا کل عرض دیده شود */
+@media screen and (max-width: 840px) {
+  .paper-wrap { padding: var(--s-3) 0 var(--s-16); }
+  .paper { zoom: var(--paper-zoom, .45); }
+}

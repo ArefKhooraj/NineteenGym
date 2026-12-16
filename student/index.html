@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>برنامه‌ی من — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/builder.css">
+  <link rel="stylesheet" href="../assets/css/pages/student.css">
+</head>
+<body class="app app--task">
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg class="i"><use href="#i-logo"></use></svg></span>جیم‌پلن</a>
+    <span class="topbar__spacer"></span>
+    <button class="icon-btn" data-theme-toggle aria-label="تغییر تم"><svg class="i only-dark"><use href="#i-sun"></use></svg><svg class="i only-light"><use href="#i-moon"></use></svg></button>
+    <a class="icon-btn" href="../auth/login.html" aria-label="خروج"><svg class="i"><use href="#i-logout"></use></svg></a>
+  </header>
+
+  <main class="page">
+    <div class="st-hello">
+      <h1 class="st-hello__title" id="hello-name">سلام</h1>
+      <div class="st-hello__coach" id="hello-coach"></div>
+    </div>
+
+    <div class="today" id="today"></div>
+
+    <div class="seg mb-4" data-tabs role="tablist">
+      <button class="seg__btn is-on" data-tab="#st-training" role="tab" aria-selected="true"><svg class="i"><use href="#i-dumbbell"></use></svg>تمرین</button>
+      <button class="seg__btn" data-tab="#st-diet" role="tab" aria-selected="false"><svg class="i"><use href="#i-utensils"></use></svg>تغذیه</button>
+      <button class="seg__btn" data-tab="#st-me" role="tab" aria-selected="false"><svg class="i"><use href="#i-user"></use></svg>من</button>
+    </div>
+
+    <!-- ============ تمرین ============ -->
+    <section id="st-training" role="tabpanel">
+      <div class="coach-note" id="coach-note"></div>
+      <div class="days" id="st-days"></div>
+      <div class="st-dayhead">
+        <h2 id="st-day-title"></h2>
+        <span class="tiny muted bold" id="st-day-sub"></span>
+      </div>
+      <div id="st-day-body"></div>
+    </section>
+
+    <!-- ============ تغذیه ============ -->
+    <section id="st-diet" role="tabpanel" hidden>
+      <div class="fuel" id="st-fuel"></div>
+      <div class="meals" id="st-meals"></div>
+    </section>
+
+    <!-- ============ من ============ -->
+    <section id="st-me" role="tabpanel" hidden>
+      <div class="metrics" id="st-metrics"></div>
+      <div class="panel mt-4"><div class="bmi-scale" id="st-bmi"></div></div>
+
+      <div class="section-head"><h2>مربی من</h2></div>
+      <div class="panel coach-card">
+        <span class="avatar avatar--lg" data-tone="1">ر&zwnj;ک</span>
+        <div class="grow">
+          <div class="coach-card__name">رضا کاظمی</div>
+          <div class="tiny muted">مربی بدنسازی و فیتنس · باشگاه آرنا</div>
+        </div>
+        <a class="icon-btn icon-btn--filled" href="tel:09121112233" aria-label="تماس با مربی"><svg class="i"><use href="#i-phone"></use></svg></a>
+      </div>
+
+      <div class="section-head"><h2>دوره‌های قبلی</h2></div>
+      <div class="list">
+        <a class="row" href="print.html">
+          <span class="row__icon"><svg class="i"><use href="#i-file"></use></svg></span>
+          <div class="row__main"><div class="row__title">دوره ۱ — آماده‌سازی</div><div class="row__sub">۱۴۰۵/۰۸/۱۰ تا ۱۴۰۵/۰۹/۱۰</div></div>
+          <svg class="i muted"><use href="#i-download"></use></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="action-bar">
+    <div class="action-bar__inner">
+      <a class="btn btn--primary btn--lg" href="print.html"><svg class="i"><use href="#i-download"></use></svg>دانلود PDF برنامه</a>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/program-render.js"></script>
+  <script src="../assets/js/pages/student-app.js"></script>
+</body>
+</html>

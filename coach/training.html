@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>برنامه تمرینی — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/builder.css">
+</head>
+<body class="app app--task">
+
+  <!-- ============ نوار بالا ============ -->
+  <header class="topbar topbar--task">
+    <a class="icon-btn" href="student.html" aria-label="بازگشت به پروفایل شاگرد"><svg class="i"><use href="#i-back"></use></svg></a>
+    <div class="topbar__heading">
+      <div class="topbar__title">برنامه تمرینی</div>
+      <div class="topbar__sub" id="tb-sub"></div>
+    </div>
+    <span class="save-state desktop-only" id="save-state"><svg class="i"><use href="#i-check"></use></svg>ذخیره شد</span>
+    <button class="icon-btn" data-open-sheet="sheet-program" aria-label="گزینه‌های برنامه"><svg class="i"><use href="#i-more"></use></svg></button>
+    <button class="btn btn--primary btn--sm" data-open-sheet="sheet-deliver"><svg class="i"><use href="#i-send"></use></svg>تحویل</button>
+  </header>
+
+  <main class="page">
+    <div class="who" id="who"></div>
+    <div class="callout mb-4" id="limit" hidden></div>
+
+    <nav class="seg mb-4" aria-label="نوع برنامه">
+      <a class="seg__btn is-on" href="training.html" aria-current="page"><svg class="i"><use href="#i-dumbbell"></use></svg>تمرینی</a>
+      <a class="seg__btn" href="diet.html"><svg class="i"><use href="#i-utensils"></use></svg>غذایی</a>
+    </nav>
+
+    <div class="days" id="days" role="tablist" aria-label="روزهای هفته"></div>
+
+    <div class="dayhead">
+      <div class="grow">
+        <div class="dayhead__label" id="day-label"></div>
+        <input class="dayhead__title" id="day-title" maxlength="40" placeholder="عنوان روز، مثلاً سینه و پشت‌بازو" aria-label="عنوان روز">
+      </div>
+      <button class="icon-btn icon-btn--filled" data-open-sheet="sheet-day" aria-label="گزینه‌های این روز"><svg class="i"><use href="#i-more"></use></svg></button>
+    </div>
+
+    <div id="day-body"></div>
+  </main>
+
+  <div class="action-bar"><div class="action-bar__inner" id="actions"></div></div>
+
+  <!-- ============ شیت: انتخاب حرکت ============ -->
+  <div class="sheet sheet--full" id="sheet-picker" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="pk-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title" id="pk-title">افزودن حرکت</div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="picker-tools">
+          <div class="input-wrap">
+            <svg class="i"><use href="#i-search"></use></svg>
+            <input class="input" id="pk-search" type="search" autocomplete="off" placeholder="جست‌وجو… مثلاً «نشر» یا «سیم‌کش»" data-autofocus>
+          </div>
+          <div class="chips chips--scroll" id="pk-chips"></div>
+          <div class="hint">روی حرکت بزنید؛ همان‌جا ست، تکرار و استراحتش را بدهید.</div>
+        </div>
+        <div id="pk-list"></div>
+      </div>
+      <div class="sheet__foot">
+        <label class="switch" id="pk-ss-wrap" hidden>
+          <input type="checkbox" id="pk-ss"><span class="switch__track"></span>سوپرست
+        </label>
+        <button class="btn btn--primary grow" id="pk-add" data-act="pk-add" disabled>حرکت‌ها را انتخاب کنید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: ویرایش حرکت ============ -->
+  <div class="sheet" id="sheet-edit" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="ویرایش حرکت">
+      <div class="sheet__grab"></div>
+      <div class="sheet__body" id="edit-body"></div>
+      <div class="sheet__foot">
+        <button class="icon-btn icon-btn--filled btn--danger" data-act="ed-del" aria-label="حذف حرکت"><svg class="i"><use href="#i-trash"></use></svg></button>
+        <button class="icon-btn icon-btn--filled" data-act="ed-up" aria-label="جابه‌جایی به بالا"><svg class="i"><use href="#i-arrow-up"></use></svg></button>
+        <button class="icon-btn icon-btn--filled" data-act="ed-down" aria-label="جابه‌جایی به پایین"><svg class="i"><use href="#i-arrow-down"></use></svg></button>
+        <button class="btn btn--primary grow" data-act="ed-done"><svg class="i"><use href="#i-check"></use></svg>تمام</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: گزینه‌های روز ============ -->
+  <div class="sheet" id="sheet-day" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="day-sheet-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title" id="day-sheet-title"></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body"><div class="menu" id="day-menu"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: کپی روز ============ -->
+  <div class="sheet" id="sheet-copy" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="copy-title">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title" id="copy-title"></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body" id="copy-list"></div>
+      <div class="sheet__foot" id="copy-foot">
+        <button class="btn btn--primary btn--block" id="copy-apply" data-act="copy-apply" disabled></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: گزینه‌های برنامه ============ -->
+  <div class="sheet" id="sheet-program" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="گزینه‌های برنامه">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title">برنامه‌ی تمرینی</div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="menu">
+          <button class="menu__item" data-open-sheet="sheet-templates"><span class="row__icon row__icon--accent"><svg class="i"><use href="#i-layers"></use></svg></span><span class="grow">شروع از قالب<small>برنامه‌های آماده‌ی خودتان</small></span></button>
+          <button class="menu__item" data-act="save-tpl"><span class="row__icon"><svg class="i"><use href="#i-star"></use></svg></span><span class="grow">ذخیره به‌عنوان قالب<small>برای شاگردهای مشابه بعدی</small></span></button>
+          <a class="menu__item" href="../student/print.html"><span class="row__icon"><svg class="i"><use href="#i-file"></use></svg></span><span class="grow">پیش‌نمایش PDF<small>همان چیزی که شاگرد دانلود می‌کند</small></span></a>
+          <a class="menu__item" href="../student/index.html"><span class="row__icon"><svg class="i"><use href="#i-eye"></use></svg></span><span class="grow">دیدن از چشم شاگرد</span></a>
+          <button class="menu__item" data-act="reset-demo"><span class="row__icon"><svg class="i"><use href="#i-refresh"></use></svg></span><span class="grow">بازنشانی داده‌ی دمو</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: قالب‌ها ============ -->
+  <div class="sheet" id="sheet-templates" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="قالب‌ها">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title">شروع از قالب<div class="sheet__sub">برنامه‌ی فعلی جایگزین می‌شود و می‌توانید تغییرش دهید</div></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body"><div class="menu" id="tpl-list"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ شیت: تحویل به شاگرد ============ -->
+  <div class="sheet" id="sheet-deliver" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="تحویل برنامه">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <div class="sheet__title">تحویل برنامه به شاگرد<div class="sheet__sub">شاگرد با شماره‌ی موبایلش وارد می‌شود و برنامه را می‌بیند</div></div>
+        <button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="sheet__body">
+        <div class="callout callout--info mb-4"><svg class="i"><use href="#i-info"></use></svg><div>تغییرات شما خودکار ذخیره شده و همین حالا در پنل شاگرد دیده می‌شود.</div></div>
+        <div class="menu">
+          <button class="menu__item" data-act="share-link"><span class="row__icon row__icon--accent"><svg class="i"><use href="#i-share"></use></svg></span><span class="grow">ارسال در واتساپ / تلگرام<small>لینک ورود به برنامه</small></span></button>
+          <button class="menu__item" data-toast="پیامک برای شاگرد ارسال شد"><span class="row__icon"><svg class="i"><use href="#i-message"></use></svg></span><span class="grow">ارسال پیامک<small>۰۹۱۲ ۳۴۵ ۶۷۸۹</small></span></button>
+          <button class="menu__item" data-act="copy-link"><span class="row__icon"><svg class="i"><use href="#i-link"></use></svg></span><span class="grow">کپی لینک</span></button>
+          <a class="menu__item" href="../student/print.html"><span class="row__icon"><svg class="i"><use href="#i-download"></use></svg></span><span class="grow">دانلود PDF<small>برای چاپ یا ارسال دستی</small></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/program-render.js"></script>
+  <script src="../assets/js/pages/training.js"></script>
+</body>
+</html>

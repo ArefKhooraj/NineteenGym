@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ثبت‌نام — جیم‌پلن</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/auth.css">
+</head>
+<body>
+  <div class="auth">
+    <div class="auth__top">
+      <a class="brand" href="../index.html"><span class="brand__mark"><svg class="i"><use href="#i-logo"></use></svg></span>جیم‌پلن</a>
+      <button class="icon-btn" data-theme-toggle aria-label="تغییر تم"><svg class="i only-dark"><use href="#i-sun"></use></svg><svg class="i only-light"><use href="#i-moon"></use></svg></button>
+    </div>
+
+    <main class="auth__main">
+      <section data-step="phone">
+        <h1 class="auth__title">ثبت‌نام</h1>
+        <p class="auth__lead">پنل مربی و شاگرد جداست. کدام هستی؟</p>
+
+        <form class="auth__form" onsubmit="return false">
+          <div class="roles-pick" role="radiogroup" aria-label="نقش">
+            <button type="button" class="role-card is-on" data-role="coach" role="radio" aria-checked="true">
+              <span class="row__icon"><svg class="i"><use href="#i-dumbbell"></use></svg></span>
+              <span class="grow"><span class="role-card__title">مربی هستم</span><br><span class="role-card__text">شاگرد اضافه می‌کنم و برنامه می‌نویسم</span></span>
+            </button>
+            <button type="button" class="role-card" data-role="student" role="radio" aria-checked="false">
+              <span class="row__icon"><svg class="i"><use href="#i-user"></use></svg></span>
+              <span class="grow"><span class="role-card__title">شاگرد هستم</span><br><span class="role-card__text">برنامه‌ام را از مربی‌ام می‌گیرم</span></span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label class="label" for="name">نام و نام خانوادگی</label>
+            <input class="input input--lg" id="name" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label class="label" for="phone">شماره موبایل</label>
+            <div class="phone-input">
+              <span class="phone-input__cc">+۹۸</span>
+              <input class="input input--lg grow" id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="۹۱۲ ۰۰۰ ۰۰۰۰">
+            </div>
+          </div>
+
+          <!-- فقط مربی -->
+          <div class="field" data-role-only="coach">
+            <label class="label" for="gym">باشگاه یا شهر محل فعالیت</label>
+            <input class="input" id="gym" placeholder="مثلاً باشگاه آرنا، تهران">
+            <span class="hint">بعد از ثبت‌نام، برای نشان «مربی احراز هویت‌شده» مدرک مربیگری را بارگذاری می‌کنید.</span>
+          </div>
+
+          <!-- فقط شاگرد -->
+          <div class="field" data-role-only="student" hidden>
+            <label class="label" for="code">کد یا لینک دعوت مربی</label>
+            <input class="input ltr" id="code" placeholder="gymplan.ir/c/…" style="text-align:right">
+            <span class="hint">اگر مربی‌ات لینک فرستاده، از همان لینک وارد شو تا خودکار به او وصل شوی.</span>
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--block" data-go="code">ادامه</button>
+          <p class="hint" style="text-align:center">با ثبت‌نام، <a class="accent" href="#">قوانین</a> و <a class="accent" href="#">حریم خصوصی</a> را می‌پذیرید.</p>
+        </form>
+        <p class="auth__alt">حساب داری؟ <a href="login.html">ورود</a></p>
+      </section>
+
+      <section data-step="code" hidden>
+        <button class="btn btn--ghost btn--sm" data-go="phone" style="margin-inline-start:-12px"><svg class="i"><use href="#i-back"></use></svg>بازگشت</button>
+        <h1 class="auth__title mt-2">کد تأیید</h1>
+        <p class="auth__lead">کد ۵ رقمی پیامک‌شده را وارد کن.</p>
+        <form class="auth__form" onsubmit="return false">
+          <div class="otp">
+            <input inputmode="numeric" maxlength="1" aria-label="رقم ۱" autocomplete="one-time-code">
+            <input inputmode="numeric" maxlength="1" aria-label="رقم ۲">
+            <input inputmode="numeric" maxlength="1" aria-label="رقم ۳">
+            <input inputmode="numeric" maxlength="1" aria-label="رقم ۴">
+            <input inputmode="numeric" maxlength="1" aria-label="رقم ۵">
+          </div>
+          <div class="resend"><span>ارسال دوباره تا <b id="timer">۱:۳۰</b></span><button type="button" data-toast="کد دوباره ارسال شد">ارسال دوباره</button></div>
+          <a class="btn btn--primary btn--lg btn--block" id="after-code" href="../coach/index.html">تأیید و ورود</a>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/auth.js"></script>
+</body>
+</html>
