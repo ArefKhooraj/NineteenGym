@@ -1,7 +1,11 @@
 /* =============================================================
-   PDF برنامه (A4)
-   روی صفحه: پیش‌نمایش کاغذ روی پس‌زمینه‌ی برنامه.
-   در چاپ / ذخیره به PDF: فقط کاغذ، همیشه روشن و کم‌جوهر.
+   PDF برنامه — دقیقاً دو صفحه‌ی A4
+   صفحه‌ی ۱: برنامه‌ی تمرینی کامل هفته
+   صفحه‌ی ۲: برنامه‌ی غذایی روزانه
+   هر صفحه اندازه‌ی ثابت A4 دارد. اگر محتوا زیاد باشد، print.js
+   اندازه‌ی متن همان صفحه را کم می‌کند تا جا شود (همه‌ی اندازه‌ها em
+   هستند و با font-size صفحه کوچک و بزرگ می‌شوند).
+   روی صفحه: پیش‌نمایش کاغذ. در چاپ / ذخیره به PDF: فقط کاغذ، همیشه روشن.
    ============================================================= */
 
 .print-toolbar {
@@ -19,10 +23,16 @@
 }
 .print-toolbar__hint { flex: 1; min-width: 0; font-size: var(--fs-xs); color: var(--muted); }
 
-.paper-wrap { padding: var(--s-4) var(--s-3) var(--s-16); overflow-x: auto; }
+.paper-wrap {
+  display: grid;
+  justify-content: center;
+  gap: var(--s-6);
+  padding: var(--s-4) var(--s-3) var(--s-16);
+  overflow-x: auto;
+}
 
-/* ---------- کاغذ ---------- */
-.paper {
+/* ---------- یک صفحه‌ی A4 ---------- */
+.pg {
   --ink: #1a1512;
   --ink-2: #5d534a;
   --ink-3: #8a7f74;
@@ -32,192 +42,225 @@
   --brand-soft: #fdeee6;
 
   width: 210mm;
-  min-height: 297mm;
-  margin: 0 auto;
-  padding: 14mm 13mm;
+  height: 297mm;
+  padding: 11mm 11mm 9mm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: #fff;
   color: var(--ink);
-  font-size: 10pt;
-  line-height: 1.7;
+  font-size: 10pt;               /* print.js در صورت نیاز کمش می‌کند */
+  line-height: 1.55;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
+.pg__body { flex: 1; min-height: 0; overflow: hidden; }
+.pg--grow { height: auto; min-height: 297mm; }
+.pg--grow .pg__body { overflow: visible; }
 
 /* ---------- سربرگ ---------- */
 .doc-head {
+  flex: none;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8mm;
-  padding-bottom: 5mm;
+  gap: 6mm;
+  padding-bottom: .7em;
   border-bottom: 2.5px solid var(--ink);
 }
-.doc-kicker { color: var(--brand); font-size: 9pt; font-weight: 900; }
-.doc-title { font-size: 22pt; font-weight: 900; line-height: 1.25; }
-.doc-period { color: var(--ink-2); font-size: 9.5pt; font-weight: 700; }
-.doc-coach { display: flex; align-items: center; gap: 3mm; text-align: start; }
+.doc-kicker { color: var(--brand); font-size: .9em; font-weight: 900; }
+.doc-title { font-size: 2em; font-weight: 900; line-height: 1.25; }
+.doc-period { color: var(--ink-2); font-size: .92em; font-weight: 700; }
+.doc-coach { display: flex; align-items: center; gap: .6em; }
 .doc-coach__mark {
-  width: 12mm;
-  height: 12mm;
+  width: 3.2em;
+  height: 3.2em;
+  flex: none;
   display: grid;
   place-items: center;
-  border-radius: 3mm;
+  border-radius: .8em;
   background: var(--brand);
   color: #fff;
 }
-.doc-coach__mark .i { width: 8mm; height: 8mm; }
-.doc-coach__name { font-weight: 900; font-size: 10.5pt; }
-.doc-coach__meta { color: var(--ink-2); font-size: 8.5pt; line-height: 1.6; }
+.doc-coach__mark .i { width: 2.1em; height: 2.1em; }
+.doc-coach__name { font-weight: 900; font-size: 1.05em; }
+.doc-coach__meta { color: var(--ink-2); font-size: .82em; line-height: 1.5; }
 
-/* ---------- مشخصات شاگرد ---------- */
+/* سربرگ کوچک صفحه‌ی دوم */
+.doc-head--mini { align-items: center; padding-bottom: .5em; }
+.doc-head--mini .doc-title { font-size: 1.55em; }
+
+/* ---------- مشخصات شاگرد (یک ردیف) ---------- */
 .doc-student {
+  flex: none;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 5mm;
+  grid-template-columns: .8fr .9fr .9fr 1.1fr 1.6fr 2fr;
+  margin-top: .8em;
   border: 1px solid var(--rule);
-  border-radius: 3mm;
+  border-radius: .7em;
   overflow: hidden;
 }
-.doc-kv { padding: 2.2mm 3.5mm; border-inline-start: 1px solid var(--rule); border-top: 1px solid var(--rule); }
-.doc-kv:nth-child(4n + 1) { border-inline-start: 0; }
-.doc-kv:nth-child(-n + 4) { border-top: 0; }
-.doc-kv--wide { grid-column: span 2; }
-.doc-kv__k { display: block; color: var(--ink-3); font-size: 7.5pt; font-weight: 700; }
-.doc-kv__v { display: block; font-weight: 800; font-size: 10pt; }
+.doc-kv { padding: .35em .7em; border-inline-start: 1px solid var(--rule); }
+.doc-kv:first-child { border-inline-start: 0; }
+.doc-kv__k { display: block; color: var(--ink-3); font-size: .74em; font-weight: 700; }
+.doc-kv__v { display: block; font-weight: 800; font-size: .95em; line-height: 1.4; }
 .doc-kv__v--warn { color: #b06d00; }
 
 .doc-note {
-  margin-top: 4mm;
-  padding: 3mm 4mm;
-  border-radius: 3mm;
+  flex: none;
+  margin-top: .7em;
+  padding: .5em .9em;
+  border-radius: .7em;
   background: var(--soft);
-  font-size: 9pt;
-  line-height: 1.9;
+  font-size: .88em;
+  line-height: 1.75;
 }
 .doc-note b { color: var(--brand); }
 
 /* ---------- عنوان بخش ---------- */
 .doc-h {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 3mm;
-  margin: 8mm 0 3mm;
-  font-size: 14pt;
+  gap: .6em;
+  margin: .9em 0 .55em;
+  font-size: 1.25em;
   font-weight: 900;
 }
 .doc-h::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
-.doc-h--break { break-before: page; page-break-before: always; margin-top: 0; }
+.doc-h small { color: var(--ink-3); font-size: .62em; font-weight: 700; }
 
-/* ---------- روز تمرین ---------- */
-.doc-day { margin-bottom: 4mm; break-inside: avoid; page-break-inside: avoid; }
+/* ---------- روزهای تمرین: دو ستون ---------- */
+.doc-days { columns: 2; column-gap: 5mm; }
+.doc-day {
+  margin-bottom: .75em;
+  border: 1px solid var(--rule);
+  border-radius: .6em;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 .doc-day__head {
   display: flex;
   align-items: center;
-  gap: 3mm;
-  padding: 1.8mm 3mm;
-  border-radius: 2mm;
+  gap: .5em;
+  padding: .3em .7em;
   background: var(--ink);
   color: #fff;
 }
-.doc-day__name { font-weight: 900; font-size: 10.5pt; }
-.doc-day__title { flex: 1; font-weight: 700; opacity: .85; }
-.doc-day__meta { font-size: 8pt; opacity: .75; }
-.doc-day--rest .doc-day__head { background: var(--soft); color: var(--ink-2); }
+.doc-day__name { font-weight: 900; font-size: 1.02em; }
+.doc-day__title { flex: 1; min-width: 0; font-weight: 700; opacity: .85; font-size: .92em; }
+.doc-day__meta { font-size: .76em; opacity: .75; white-space: nowrap; }
+
+/* روزهای استراحت / خالی در یک خط */
+.doc-off {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  align-items: center;
+  padding: .45em .7em;
+  border-radius: .6em;
+  background: var(--soft);
+  color: var(--ink-2);
+  font-size: .86em;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.doc-off b { color: var(--ink); font-weight: 900; }
 
 .doc-table { width: 100%; border-collapse: collapse; }
 .doc-table th {
-  padding: 1.5mm 2mm;
+  padding: .25em .45em;
   border-bottom: 1px solid var(--rule);
   color: var(--ink-3);
-  font-size: 7.5pt;
+  font-size: .72em;
   font-weight: 700;
   text-align: start;
+  white-space: nowrap;
 }
 .doc-table td {
-  padding: 2mm 2mm;
+  padding: .3em .45em;
   border-bottom: 1px solid var(--rule);
   vertical-align: middle;
 }
-.doc-table .c-no { width: 8mm; text-align: center; font-weight: 900; color: var(--ink-2); }
-.doc-table .c-name { font-weight: 800; }
-.doc-table .c-name small { display: block; color: var(--ink-3); font-size: 7.5pt; font-weight: 600; }
-.doc-table .c-dose { width: 30mm; font-size: 12.5pt; font-weight: 900; white-space: nowrap; }
-.doc-table .c-rest { width: 18mm; color: var(--ink-2); font-size: 8.5pt; white-space: nowrap; }
-.doc-table .c-note { width: 42mm; color: var(--brand); font-size: 8.5pt; font-weight: 700; }
-.doc-table .c-check { width: 9mm; }
-.doc-table .c-check span { display: inline-block; width: 4mm; height: 4mm; border: 1.2px solid var(--ink-3); border-radius: 1mm; }
+.doc-table tr:last-child td { border-bottom: 0; }
+.doc-table .c-no { width: 2.2em; text-align: center; font-weight: 900; color: var(--ink-2); font-size: .9em; }
+.doc-table .c-name { font-weight: 800; line-height: 1.35; }
+.doc-table .c-name small { display: block; color: var(--ink-3); font-size: .76em; font-weight: 600; }
+.doc-table .c-name em { display: block; color: var(--brand); font-size: .78em; font-style: normal; font-weight: 700; }
+.doc-table .c-dose { font-size: 1.08em; font-weight: 900; white-space: nowrap; }
+.doc-table .c-rest { color: var(--ink-2); font-size: .8em; white-space: nowrap; }
+.doc-table .c-check { width: 1.9em; text-align: center; }
+.doc-table .c-check span { display: inline-block; width: 1em; height: 1em; border: 1.2px solid var(--ink-3); border-radius: .25em; vertical-align: middle; }
 
-/* سوپرست در PDF: نوار رنگی کنار و برچسب */
+/* سوپرست: نوار رنگی کنار و برچسب */
 .doc-table tr.ss td { background: var(--brand-soft); }
-.doc-table tr.ss td:first-child { box-shadow: inset -1.2mm 0 0 var(--brand); color: var(--brand); }
+.doc-table tr.ss td:first-child { box-shadow: inset -.3em 0 0 var(--brand); color: var(--brand); }
 .doc-table tr.ss-label td {
-  padding: 1.2mm 2mm 0;
+  padding: .25em .45em 0;
   border-bottom: 0;
   background: var(--brand-soft);
   color: var(--brand);
-  font-size: 7.5pt;
+  font-size: .72em;
   font-weight: 900;
 }
-.doc-table tr.ss-label td:first-child { box-shadow: inset -1.2mm 0 0 var(--brand); }
+.doc-table tr.ss-label td:first-child { box-shadow: inset -.42em 0 0 var(--brand); }
 
 /* ---------- تغذیه ---------- */
-.doc-fuel { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5mm; margin-bottom: 4mm; }
-.doc-fuel__cell { padding: 3mm; border: 1px solid var(--rule); border-radius: 2.5mm; }
-.doc-fuel__cell b { display: block; font-size: 16pt; font-weight: 900; line-height: 1.2; }
-.doc-fuel__cell span { color: var(--ink-3); font-size: 8pt; font-weight: 700; }
+.doc-fuel { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: .6em; }
+.doc-fuel__cell { padding: .5em .8em; border: 1px solid var(--rule); border-radius: .6em; }
+.doc-fuel__cell b { display: block; font-size: 1.5em; font-weight: 900; line-height: 1.25; }
+.doc-fuel__cell span { color: var(--ink-3); font-size: .8em; font-weight: 700; }
 .doc-fuel__cell--cal { background: var(--ink); color: #fff; border-color: var(--ink); }
 .doc-fuel__cell--cal span { color: rgba(255, 255, 255, .7); }
 
-.doc-meal { margin-bottom: 3.5mm; break-inside: avoid; page-break-inside: avoid; }
+.doc-meals { margin-top: .5em; }
+.doc-meals--2 { columns: 2; column-gap: 5mm; }   /* وقتی وعده‌ها زیادند */
+.doc-meal { margin-bottom: .65em; break-inside: avoid; page-break-inside: avoid; }
 .doc-meal__head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: 1.5mm 0;
+  gap: .6em;
+  padding: .25em 0;
   border-bottom: 1.5px solid var(--ink);
 }
-.doc-meal__name { font-weight: 900; font-size: 10.5pt; }
-.doc-meal__sum { color: var(--ink-2); font-size: 8.5pt; font-weight: 700; }
-.doc-table .c-amt { width: 36mm; }
-.doc-table .c-num { width: 13mm; text-align: center; color: var(--ink-2); font-size: 8.5pt; }
-.doc-table .c-cal { width: 15mm; text-align: center; font-weight: 900; }
+.doc-meal__name { font-weight: 900; font-size: 1.02em; }
+.doc-meal__sum { color: var(--ink-2); font-size: .82em; font-weight: 700; }
+.doc-table .c-amt { white-space: nowrap; }
+.doc-table .c-amt small { color: var(--ink-3); }
+.doc-table .c-num { width: 3.4em; text-align: center; color: var(--ink-2); font-size: .85em; }
+.doc-table .c-cal { width: 3.6em; text-align: center; font-weight: 900; }
 
-/* ---------- پاورقی ---------- */
+/* ---------- پاورقی هر صفحه ---------- */
 .doc-foot {
+  flex: none;
   display: flex;
   justify-content: space-between;
   gap: 4mm;
-  margin-top: 8mm;
-  padding-top: 3mm;
+  margin-top: .6em;
+  padding-top: .45em;
   border-top: 1px solid var(--rule);
   color: var(--ink-3);
-  font-size: 7.5pt;
+  font-size: 7.5pt;              /* ثابت؛ با کوچک شدن متن صفحه تغییر نمی‌کند */
 }
 
 /* =============================================================
-   چاپ
+   چاپ: هر .pg دقیقاً یک برگ A4
    ============================================================= */
-@page {
-  size: A4;
-  margin: 12mm 12mm 14mm;
-  @bottom-center {
-    content: counter(page, persian);
-    font-family: "Vazirmatn", sans-serif;
-    font-size: 8pt;
-    color: #8a7f74;
-  }
-}
+@page { size: A4; margin: 0; }
 
 @media print {
   html, body { background: #fff !important; }
   .print-toolbar { display: none !important; }
-  .paper-wrap { padding: 0; overflow: visible; }
-  .paper { width: auto; min-height: 0; padding: 0; box-shadow: none; }
+  .paper-wrap { display: block; padding: 0; overflow: visible; }
+  .pg { box-shadow: none; break-after: page; page-break-after: always; zoom: 1 !important; }
+  .pg:last-child { break-after: auto; page-break-after: auto; }
 }
 
 /* موبایل: کاغذ کوچک‌نمایی می‌شود تا کل عرض دیده شود */
 @media screen and (max-width: 840px) {
-  .paper-wrap { padding: var(--s-3) 0 var(--s-16); }
-  .paper { zoom: var(--paper-zoom, .45); }
+  .paper-wrap { padding: var(--s-3) 0 var(--s-16); gap: var(--s-4); }
+  .pg { zoom: var(--paper-zoom, .45); }
 }
