@@ -193,6 +193,7 @@
     pg.classList.toggle('pg--grow', overflows(body));
   }
   function fitAll() { GP.$$('[data-fit]').forEach(fitPage); }
+  GP.fitPdfPages = fitAll;
   fitAll();
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   fontsReady.then(fitAll);

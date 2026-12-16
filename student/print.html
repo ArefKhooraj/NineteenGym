@@ -15,8 +15,9 @@
 
   <div class="print-toolbar">
     <a class="icon-btn" href="javascript:history.back()" aria-label="بازگشت"><svg class="i"><use href="#i-back"></use></svg></a>
-    <div class="print-toolbar__hint">در پنجره‌ی باز شده، مقصد را «ذخیره به‌صورت PDF» بگذارید.</div>
-    <button class="btn btn--primary btn--sm" data-print><svg class="i"><use href="#i-download"></use></svg>دانلود PDF</button>
+    <div class="print-toolbar__hint">پیش‌نمایش برنامه؛ فایل PDF مستقیم دانلود می‌شود.</div>
+    <button class="icon-btn" data-print aria-label="چاپ"><svg class="i"><use href="#i-printer"></use></svg></button>
+    <button class="btn btn--primary btn--sm" data-pdf-here><svg class="i"><use href="#i-download"></use></svg>دانلود PDF</button>
   </div>
 
   <div class="paper-wrap">
@@ -30,5 +31,6 @@
   <script src="../assets/js/ui.js"></script>
   <script src="../assets/js/program-render.js"></script>
   <script src="../assets/js/pages/print.js"></script>
+  <script src="../assets/js/pdf-export.js"></script>
 </body>
 </html>

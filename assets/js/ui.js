@@ -12,7 +12,8 @@
    data-filter-chips="#list" + data-filter-value   فیلتر با چیپ
    data-today               نوشتن تاریخ شمسی امروز
    data-toast="متن"         نمایش توست
-   data-print               چاپ / ذخیره‌ی PDF
+   data-print               چاپ / ذخیره‌ی PDF با پنجره‌ی چاپ
+   data-pdf (روی <a> به print.html)  ساخت و دانلود مستقیم فایل PDF
    ============================================================= */
 (function () {
   var GP = window.GP;
@@ -64,6 +65,66 @@
     toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2200);
   };
 
+  /* ---------- لایه‌ی «در حال انجام» ---------- */
+  GP.busy = function (msg) {
+    var b = $('#gp-busy');
+    if (msg === false) { if (b) b.classList.remove('is-on'); return; }
+    if (!b) {
+      b = document.createElement('div');
+      b.id = 'gp-busy';
+      b.className = 'busy';
+      b.setAttribute('role', 'status');
+      b.innerHTML = '<div class="busy__box"><span class="spinner"></span><span class="busy__msg"></span></div>';
+      document.body.appendChild(b);
+    }
+    b.querySelector('.busy__msg').textContent = msg || 'لطفاً صبر کنید…';
+    requestAnimationFrame(function () { b.classList.add('is-on'); });
+  };
+
+  /* ---------- ذخیره‌ی فایل ---------- */
+  GP.savePdf = function (blob, name) {
+    blob = new Blob([blob], { type: 'application/pdf' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name || 'program.pdf';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+  };
+
+  /* دانلود مستقیم PDF از هر صفحه، بدون رفتن به صفحه‌ی چاپ:
+     print.html در iframe پنهان ساخته و فایلش همین‌جا ذخیره می‌شود. */
+  var pdfBusy = false;
+  GP.pdfFromPage = function (href) {
+    if (pdfBusy) return;
+    pdfBusy = true;
+    GP.busy('در حال ساخت فایل PDF…');
+    var f = document.createElement('iframe');
+    f.setAttribute('aria-hidden', 'true');
+    f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;top:0;left:-12000px;width:1000px;height:1400px;border:0;pointer-events:none';
+    var done = function (ok) {
+      pdfBusy = false;
+      GP.busy(false);
+      setTimeout(function () { f.remove(); }, 1000);
+      if (!ok) location.href = href;   /* اگر نشد: همان صفحه‌ی پیش‌نمایش و چاپ */
+    };
+    f.onload = function () {
+      var w = f.contentWindow;
+      if (!w || !w.GP || !w.GP.makePdf) return done(false);
+      w.GP.makePdf().then(function (r) {
+        GP.savePdf(r.blob, r.name);
+        GP.toast('فایل PDF دانلود شد');
+        done(true);
+      }).catch(function (err) { console.error(err); done(false); });
+    };
+    f.src = href;
+    document.body.appendChild(f);
+  };
+
   /* ---------- کلیک‌های سراسری ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -75,6 +136,7 @@
 
     if ((el = t.closest('[data-theme-toggle]'))) { window.gpToggleTheme(); return; }
     if ((el = t.closest('[data-print]'))) { window.print(); return; }
+    if ((el = t.closest('[data-pdf]'))) { e.preventDefault(); GP.pdfFromPage(el.getAttribute('href')); return; }
     if ((el = t.closest('[data-toast]'))) { GP.toast(el.dataset.toast); }
 
     /* تب / سگمنت */

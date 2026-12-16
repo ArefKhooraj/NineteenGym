@@ -302,3 +302,6 @@
 .pthumb--ico .i { width: 1.65em; height: 1.65em; stroke-width: 1.6; }
 .pthumb--none { visibility: hidden; }
 .doc-credit { margin: .5em 0 0; color: var(--ink-3, #888); font-size: .68em; text-align: left; }
+
+/* هنگام ساخت فایل PDF: کاغذ با اندازه‌ی واقعی و بدون سایه */
+.is-capturing .pg { zoom: 1 !important; box-shadow: none !important; }
