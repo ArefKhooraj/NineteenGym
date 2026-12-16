@@ -115,7 +115,9 @@
     f.onload = function () {
       var w = f.contentWindow;
       if (!w || !w.GP || !w.GP.makePdf) return done(false);
-      w.GP.makePdf().then(function (r) {
+      w.GP.makePdf(function (i, n) {
+        GP.busy('در حال ساخت فایل PDF… صفحه‌ی ' + GP.fa(i) + ' از ' + GP.fa(n));
+      }).then(function (r) {
         GP.savePdf(r.blob, r.name);
         GP.toast('فایل PDF دانلود شد');
         done(true);

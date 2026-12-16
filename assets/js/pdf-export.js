@@ -14,8 +14,14 @@
   var GP = window.GP;
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var BASE = SRC.replace(/assets\/js\/pdf-export\.js.*$/, '');
-  var SCALE = 2;            /* ~۱۹۰dpi؛ برای چاپ و خواندن روی گوشی کافی است */
-  var QUALITY = 0.9;
+  /* وضوح: ۱ پیکسل CSS = ۱/۹۶ اینچ؛ ۴× یعنی ~۳۸۰dpi تا با زوم روی گوشی و
+     چاپ، حروف تیز بمانند (۲× = ~۱۹۰dpi با زوم تار می‌شد). سقف اندازه‌ی بوم در
+     iOS حدود ۱۶.۷ میلیون پیکسل است و A4 در ۴× حدود ۱۴.۳ میلیون؛ برای صفحه‌ی
+     بلندتر (pg--grow) مقیاس خودکار کم می‌شود. */
+  var SCALE = 4;
+  var MAX_PIXELS = 16000000;
+  var QUALITY = 0.92;
+  var BASELINE_FIX = 1;     /* پیکسل CSS */
 
   function load(src) {
     return new Promise(function (res, rej) {
@@ -82,10 +88,10 @@
     return out;
   }
 
-  function renderPass(pg, pass) {
+  function renderPass(pg, pass, scale) {
     var specs = fontSpecs();
     return window.html2canvas(pg, {
-      scale: SCALE,
+      scale: scale,
       backgroundColor: pass === 'boxes' ? '#ffffff' : null,
       logging: false,
       useCORS: true,
@@ -102,13 +108,18 @@
     });
   }
 
+  function release(c) { c.width = c.height = 0; }   /* حافظه‌ی گوشی زود آزاد شود */
+
+  /* لایه‌ی متن روی لایه‌ی پس‌زمینه کشیده می‌شود و یک بوم برمی‌گردد */
   function renderPage(pg) {
-    return renderPass(pg, 'boxes').then(function (base) {
-      return renderPass(pg, 'text').then(function (top) {
+    var scale = Math.min(SCALE, Math.sqrt(MAX_PIXELS / (pg.offsetWidth * pg.offsetHeight)));
+    return renderPass(pg, 'boxes', scale).then(function (base) {
+      return renderPass(pg, 'text', scale).then(function (top) {
         var ctx = base.getContext('2d');
         ctx.setTransform(1, 0, 0, 1, 0, 0);   /* html2canvas مقیاس/جابه‌جایی‌اش را روی context جا می‌گذارد */
         /* فرمول خط پایه‌ی html2canvas (offsetTop تصویر ۱px + ۲) متن را ۱px پایین‌تر می‌گذارد */
-        ctx.drawImage(top, 0, -SCALE);
+        ctx.drawImage(top, 0, -scale * BASELINE_FIX);
+        release(top);
         return base;
       });
     });
@@ -128,7 +139,8 @@
     return t + '.pdf';
   }
 
-  GP.makePdf = function () {
+  /* onProgress(i, n): قبل از ساخت صفحه‌ی i از n صدا زده می‌شود */
+  GP.makePdf = function (onProgress) {
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     var root = document.documentElement;
 
@@ -141,14 +153,17 @@
       var JsPDF = window.jspdf.jsPDF, pdf = null;
       var pages = GP.$$('.pg');
 
-      return pages.reduce(function (chain, pg) {
+      return pages.reduce(function (chain, pg, i) {
         return chain.then(function () {
+          if (onProgress) onProgress(i + 1, pages.length);
           return renderPage(pg).then(function (canvas) {
             var w = 210, h = Math.round(210 * canvas.height / canvas.width * 100) / 100;
             var fmt = [w, Math.max(h, 1)];
             if (!pdf) pdf = new JsPDF({ unit: 'mm', format: fmt, orientation: 'portrait', compress: true });
             else pdf.addPage(fmt, 'portrait');
+            /* JPEG با کیفیت بالا؛ PNG در jsPDF چند برابر کندتر است */
             pdf.addImage(canvas.toDataURL('image/jpeg', QUALITY), 'JPEG', 0, 0, w, h, undefined, 'FAST');
+            release(canvas);
           });
         });
       }, Promise.resolve()).then(function () {
@@ -164,7 +179,9 @@
   /* روی همین صفحه: دکمه‌ی «دانلود PDF» */
   GP.downloadPdfHere = function () {
     GP.busy('در حال ساخت فایل PDF…');
-    return GP.makePdf().then(function (r) {
+    return GP.makePdf(function (i, n) {
+      GP.busy('در حال ساخت فایل PDF… صفحه‌ی ' + GP.fa(i) + ' از ' + GP.fa(n));
+    }).then(function (r) {
       GP.savePdf(r.blob, r.name);
       GP.busy(false);
       GP.toast('فایل PDF دانلود شد');
