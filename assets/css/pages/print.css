@@ -283,3 +283,22 @@
   .paper-wrap { padding: var(--s-3) 0 var(--s-16); gap: var(--s-4); }
   .pg { zoom: var(--paper-zoom, .45); }
 }
+
+/* ---------- تصویر کوچک حرکت ---------- */
+.doc-table .c-ex { display: flex; align-items: center; gap: .55em; }
+.pthumb {
+  width: 2.3em;
+  height: 2.3em;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line, #e5e5e5);
+  border-radius: .45em;
+  background: #fff;
+  overflow: hidden;
+}
+.pthumb img { width: 100%; height: 100%; object-fit: contain; padding: .12em; }
+.pthumb--ico { color: #222; }
+.pthumb--ico .i { width: 1.65em; height: 1.65em; stroke-width: 1.6; }
+.pthumb--none { visibility: hidden; }
+.doc-credit { margin: .5em 0 0; color: var(--ink-3, #888); font-size: .68em; text-align: left; }

@@ -59,6 +59,16 @@
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
     lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    /* آیکون حرکاتی که تصویر Everkinetic ندارند (ex-*) */
+    'ex-face-pull': '<path d="M3 3v18M3 6.5h7.5"/><circle cx="15" cy="4.5" r="1.8"/><path d="M15 7v8l-2 6M15 15l2 6M15 9l-3.5 1-1-3.5"/>',
+    'ex-hip-thrust': '<path d="M2 20h20M2 12.5h5V20"/><circle cx="4.5" cy="9.5" r="1.8"/><path d="M6.5 11l6.5-2 4 2 1 9"/><circle cx="13" cy="6" r="2.2"/>',
+    'ex-plank': '<path d="M2 17h20"/><circle cx="4.5" cy="10.5" r="1.8"/><path d="M6.5 12l13.5 2.5 1 2.5M7.5 12.5V17h4"/>',
+    'ex-hanging-raise': '<path d="M3 2.5h18M9.2 2.5V9h5.6V2.5"/><circle cx="12" cy="5.8" r="1.6"/><path d="M12 9v6.5h8"/>',
+    'ex-treadmill': '<path d="M2 18h15l3-11h2M3 21h13"/><circle cx="10" cy="3.6" r="1.6"/><path d="m10 6-1 5-2.5 4M9 11l3 3.5M10 7.5l3 2M10 7.5 7 9.5"/>',
+    'ex-bike': '<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="m5.5 17 4-7h6l3 7M9.5 10l3 7h-7M15.5 10l-1-3h2.5M8 8h3"/>',
+    'ex-elliptical': '<path d="M4 21h16"/><ellipse cx="11" cy="17" rx="6" ry="2.5"/><path d="m17.5 17 1.5-12-3 3"/><circle cx="10.5" cy="3.6" r="1.6"/><path d="M10.5 6v5.5L8 16M10.5 11.5l3 4.5M10.5 8h5.5"/>',
+    'ex-jump-rope': '<circle cx="12" cy="4.5" r="2"/><path d="M12 6.5v7.5l-2 5M12 14l2 5M12 9l-4 2M12 9l4 2M8 11c-5 4-3 11 4 10.5 7 .5 9-6.5 4-10.5"/>',
+    'ex-walk': '<circle cx="13" cy="4" r="2"/><path d="m13 6.5-1 6.5 3 3 1 5M12 13l-3 4-2 4M13 8.5l3 3M13 8.5l-3 2.5"/>',
     logo: '<g fill="currentColor" stroke="none"><rect x="1.5" y="9" width="3" height="6" rx="1"/><rect x="5" y="5.5" width="3.6" height="13" rx="1.2"/><rect x="8.6" y="10.9" width="6.8" height="2.2"/><rect x="15.4" y="5.5" width="3.6" height="13" rx="1.2"/><rect x="19.5" y="9" width="3" height="6" rx="1"/></g>'
   };
 

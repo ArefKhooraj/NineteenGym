@@ -70,7 +70,8 @@
       html = fz + (fz ? '<div class="main-head">' + icon('dumbbell') + 'تمرین اصلی</div>' : '') +
         '<div class="ex-list">' + GP.blocksHTML(d.items, { readonly: true }) + '</div>';
     }
-    $('#st-day-body').innerHTML = html;
+    var hasEx = (d.fasted && d.fasted.length) || (!d.rest && d.items.length);
+    $('#st-day-body').innerHTML = (hasEx ? '<p class="ex-hint">' + icon('info', 'i--sm') + 'حرکتی را نمی‌شناسی؟ روی تصویرش بزن تا بزرگ ببینی.</p>' : '') + html;
 
     var on = $('#st-days .is-on');
     if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });

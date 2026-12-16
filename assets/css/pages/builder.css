@@ -629,3 +629,59 @@ button.sp:hover { background: var(--surface-2); }
 }
 .chip.is-on .chip__hint { background: rgba(255, 255, 255, .22); color: inherit; }
 #spe-body .sp-cfg { padding-top: 0; }
+
+/* =============================================================
+   تصویر حرکات (Everkinetic) و آیکون حرکات هوازی
+   نقاشی‌ها پس‌زمینه‌ی سفید دارند؛ در هر دو تم داخل کاشی روشن می‌نشینند.
+   ============================================================= */
+.ex-thumb {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur), box-shadow var(--dur);
+}
+.ex-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.ex-thumb:hover { box-shadow: 0 0 0 2px var(--accent); }
+.ex-thumb:active { transform: scale(.94); }
+.ex-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ex-thumb--ico { color: #1b1b1f; }
+.ex-thumb--ico .i { width: 30px; height: 30px; stroke-width: 1.6; }
+.ex-thumb--sm { width: 42px; height: 42px; border-radius: 10px; }
+.ex-thumb--sm.ex-thumb--ico .i { width: 26px; height: 26px; }
+.ex .ex-thumb { margin-inline-start: calc(var(--s-1) * -1); }
+
+/* پیش‌نمایش بزرگ */
+#sheet-ex-view { z-index: 120; }
+.exv__title { font-size: var(--fs-lg); font-weight: var(--fw-black); }
+.exv__meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); }
+.exv__pics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-4); }
+.exv__pics figure { margin: 0; }
+.exv__pics img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: var(--s-2);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+.exv__pics figcaption { margin-top: 6px; text-align: center; color: var(--text-2); font-size: var(--fs-sm); font-weight: var(--fw-heavy); }
+.exv__ico {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  margin-top: var(--s-4);
+  border-radius: var(--r-lg);
+  background: #fff;
+  color: #1b1b1f;
+}
+.exv__ico .i { width: 120px; height: 120px; stroke-width: 1.2; }
+.exv__credit { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--fs-xs, 11px); text-align: center; }
+.ex-hint { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--s-2); color: var(--muted); font-size: var(--fs-xs); }

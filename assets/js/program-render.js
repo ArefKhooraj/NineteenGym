@@ -8,6 +8,65 @@
   var esc = GP.esc, icon = GP.icon, fa = GP.fa;
   var LETTERS = 'ABCDEF';
 
+  /* ---------- تصویر حرکات ----------
+     مسیر پوشه‌ی تصاویر از آدرس همین اسکریپت ساخته می‌شود تا از هر عمق صفحه کار کند. */
+  var SRC = (document.currentScript && document.currentScript.src) || '';
+  var IMG_BASE = SRC.replace(/assets\/js\/program-render\.js.*$/, '') + 'assets/img/exercises/';
+
+  /* frame: 1 = حالت شروع، 2 = اوج حرکت */
+  GP.exImg = function (ex, frame) {
+    return ex && ex.img ? IMG_BASE + ex.img + '-' + (frame || 2) + '.svg' : '';
+  };
+
+  /* تصویر کوچک کنار نام حرکت؛ لمسش پیش‌نمایش بزرگ را باز می‌کند */
+  GP.exThumbHTML = function (ex, cls) {
+    if (!ex || !(ex.img || ex.ico)) return '';
+    var inner = ex.img
+      ? '<img src="' + GP.exImg(ex) + '" alt="" loading="lazy" decoding="async">'
+      : icon('ex-' + ex.ico);
+    return '<span class="ex-thumb' + (ex.img ? '' : ' ex-thumb--ico') + (cls ? ' ' + cls : '') +
+      '" data-ex-view="' + ex.id + '" role="button" tabindex="0" aria-label="نمایش حرکت ' + esc(ex.n) + '">' + inner + '</span>';
+  };
+
+  function viewSheet() {
+    var s = document.getElementById('sheet-ex-view');
+    if (s) return s;
+    document.body.insertAdjacentHTML('beforeend',
+      '<div class="sheet" id="sheet-ex-view" hidden><div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="exv-title">' +
+      '<div class="sheet__grab"></div><div class="sheet__body" id="exv-body"></div>' +
+      '<div class="sheet__foot"><button class="btn btn--block" data-close-sheet>بستن</button></div></div></div>');
+    return document.getElementById('sheet-ex-view');
+  }
+
+  GP.openExView = function (id) {
+    var ex = GP.ex(id);
+    if (!ex) return;
+    var s = viewSheet();
+    var pics = ex.img
+      ? '<div class="exv__pics">' +
+          '<figure><img src="' + GP.exImg(ex, 1) + '" alt="حالت شروع ' + esc(ex.n) + '"><figcaption>شروع حرکت</figcaption></figure>' +
+          '<figure><img src="' + GP.exImg(ex, 2) + '" alt="اوج حرکت ' + esc(ex.n) + '"><figcaption>اوج حرکت</figcaption></figure>' +
+        '</div>'
+      : '<div class="exv__ico">' + icon('ex-' + ex.ico) + '</div>';
+    s.querySelector('#exv-body').innerHTML =
+      '<div class="exv__title" id="exv-title">' + esc(ex.n) + '</div>' +
+      '<div class="exv__meta"><span class="tag">' + esc(ex.m) + '</span><span>' + esc(ex.g) + '</span></div>' + pics +
+      (ex.img ? '<p class="exv__credit">تصویر: Everkinetic · CC BY-SA 4.0</p>' : '');
+    GP.openSheet(s);
+  };
+
+  /* در فاز capture تا کلیک روی تصویر، ردیف را برای ویرایش باز نکند */
+  function onView(e) {
+    var t = e.target.closest && e.target.closest('[data-ex-view]');
+    if (!t) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.stopPropagation();
+    GP.openExView(t.getAttribute('data-ex-view'));
+  }
+  document.addEventListener('click', onView, true);
+  document.addEventListener('keydown', onView, true);
+
   GP.dayMeta = function (d) {
     var f = d.fasted && d.fasted.length ? ' + ناشتا' : '';
     if (d.rest) return 'استراحت' + f;
@@ -41,7 +100,7 @@
       ? 'class="ex ex--readonly"'
       : 'class="ex' + (on ? ' is-picked' : '') + '" data-i="' + i + '" role="button" tabindex="0"';
 
-    return '<div ' + attrs + '>' + lead +
+    return '<div ' + attrs + '>' + lead + (o.selecting ? '' : GP.exThumbHTML(ex)) +
       '<div class="ex__body"><div class="ex__name">' + esc(ex.n) + '</div><div class="ex__meta">' + meta + '</div>' + note + '</div>' +
       GP.doseHTML(it) + '</div>';
   };

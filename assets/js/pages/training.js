@@ -271,6 +271,7 @@
     return '<div class="pick-item' + (on ? ' is-on' : '') + (open ? ' is-open' : '') + '" data-pk-item="' + e.id + '">' +
       '<button class="pick' + (on ? ' is-on' : '') + '" data-pk="' + e.id + '" aria-expanded="' + open + '">' +
         '<span class="check' + (on ? ' is-on' : '') + '" data-pk-toggle title="' + (on ? 'برداشتن از انتخاب' : 'انتخاب') + '">' + (on ? fa(k + 1) : '') + '</span>' +
+        GP.exThumbHTML(e, 'ex-thumb--sm') +
         '<span class="pick__body"><span class="pick__name">' + esc(e.n) + '</span>' +
         '<span class="pick__meta">' + esc(e.m) + ' · ' + esc(e.g) + '</span></span>' + dose +
       '</button>' +

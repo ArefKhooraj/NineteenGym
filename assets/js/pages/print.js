@@ -6,7 +6,7 @@
    Chromium (مثلاً Puppeteer) مستقیم به فایل PDF تبدیل کرد.
    ============================================================= */
 (function () {
-  var GP = window.GP, $ = GP.$, esc = GP.esc, fa = GP.fa;
+  var GP = window.GP, $ = GP.$, esc = GP.esc, fa = GP.fa, icon = GP.icon;
 
   var prog = GP.loadProgram();
   var s = GP.student(prog.studentId);
@@ -18,6 +18,13 @@
   document.title = 'برنامه ' + s.name + ' — ' + prog.period.title;
 
   /* ---------- صفحه‌ی ۱: تمرین ---------- */
+  /* تصویر کوچک حرکت برای چاپ (بدون lazy تا قبل از چاپ بارگذاری شود) */
+  function thumbHTML(ex) {
+    if (ex.img) return '<span class="pthumb"><img src="' + GP.exImg(ex) + '" alt=""></span>';
+    if (ex.ico) return '<span class="pthumb pthumb--ico">' + icon('ex-' + ex.ico) + '</span>';
+    return '<span class="pthumb pthumb--none"></span>';
+  }
+
   function rowsHTML(list) {
     var rows = '';
     GP.blocks(list).forEach(function (b, bi) {
@@ -29,8 +36,8 @@
         var it = x.it, ex = GP.ex(it.ex) || { n: '—', m: '', g: '' };
         rows += '<tr class="' + (ss ? 'ss' : '') + '">' +
           '<td class="c-no">' + (ss ? fa(bi + 1) + LETTERS[k] : fa(bi + 1)) + '</td>' +
-          '<td class="c-name">' + esc(ex.n) + '<small>' + esc(ex.m) + ' · ' + esc(ex.g) + '</small>' +
-            (it.note ? '<em>' + esc(it.note) + '</em>' : '') + '</td>' +
+          '<td class="c-name"><div class="c-ex">' + thumbHTML(ex) + '<div>' + esc(ex.n) + '<small>' + esc(ex.m) + ' · ' + esc(ex.g) + '</small>' +
+            (it.note ? '<em>' + esc(it.note) + '</em>' : '') + '</div></div></td>' +
           '<td class="c-dose">' + esc(GP.doseText(it)) + '</td>' +
           '<td class="c-rest">' + (it.rest ? GP.restShort(it.rest) : '—') + '</td>' +
           '<td class="c-check"><span></span></td></tr>';
@@ -78,7 +85,7 @@
       '<div class="pg__body"><div class="doc-days">' +
         work.join('') +
         (off.length ? '<div class="doc-off"><b>استراحت:</b> ' + off.join('، ') + '</div>' : '') +
-      '</div></div>' +
+      '</div><p class="doc-credit">تصاویر حرکات: Everkinetic — CC BY-SA 4.0</p></div>' +
       footHTML(n) +
     '</section>';
   }
