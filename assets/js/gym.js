@@ -234,7 +234,7 @@
     return '<div class="row g-row" role="button" tabindex="0" data-member="' + m.id + '" data-search="' + esc(m.name + ' ' + m.phone + ' ' + GP.toEn(m.phone).replace(/\s/g, '')) + '" data-status="' + st.tags.join(' ') + '" data-coach="' + m.coachId + '">' +
       GP.gAvatar(m) +
       '<span class="row__main"><span class="row__title">' + esc(m.name) + (st.debt ? ' <span class="tag tag--danger">بدهکار</span>' : '') + '</span>' +
-      '<span class="row__sub">' + (opt.noCoach ? '' : esc(c ? c.name : 'بدون مربی') + ' · ') +
+      '<span class="row__sub">' + (opt.noCoach ? '' : esc(c ? c.name : 'بدون مربی') + '، ') +
       '<span class="' + (tone ? 'tone-' + tone : '') + '">' + GP.gStateText(m, st) + '</span></span></span>' +
       '<span class="row__end">' + (opt.end ? opt.end(m, st) : GP.gPill(st)) + '</span>' +
     '</div>';
@@ -282,7 +282,7 @@
         g.coaches.filter(function (x) { return x.status === 'active'; }).map(function (x) {
           var cs = GP.gCoachStats(x);
           return '<button class="menu__item' + (x.id === m.coachId ? ' is-on' : '') + '" type="button" data-ma="set-coach" data-id="' + x.id + '">' +
-            GP.gAvatar(x, 'avatar--sm') + '<span class="grow">' + esc(x.name) + '<small>' + fa(cs.active) + ' شاگرد · ' + fa(cs.waiting) + ' منتظر برنامه</small></span>' +
+            GP.gAvatar(x, 'avatar--sm') + '<span class="grow">' + esc(x.name) + '<small>' + fa(cs.active) + ' شاگرد، ' + fa(cs.waiting) + ' منتظر برنامه</small></span>' +
             (x.id === m.coachId ? '<span class="pill">فعلی</span>' : icon('chevron-left', 'muted')) + '</button>';
         }).join('') + '</div>' +
         '<p class="hint mt-3">سابقه و پرداخت‌های قبلی سر جایش می‌ماند؛ از این به بعد شاگرد برای مربی جدید حساب می‌شود.</p>' +
@@ -305,10 +305,10 @@
           '<div><small>شروع</small><b>' + GP.jLabel(m.start) + '</b></div>' +
           '<div><small>پایان</small><b class="' + (st.key === 'ending' ? 'tone-warn' : st.key === 'expired' ? 'tone-danger' : '') + '">' + GP.jLabel(m.end) + '</b></div>' +
           '<div><small>شهریه</small><b>' + (pay ? GP.money(pay.amount) : '—') + '</b></div>' +
-          '<div><small>پرداخت</small><b class="' + (st.debt ? 'tone-danger' : 'tone-ok') + '">' + (st.debt ? 'پرداخت نشده' : 'پرداخت شده · ' + esc(pay ? pay.method : '')) + '</b></div>' +
+          '<div><small>پرداخت</small><b class="' + (st.debt ? 'tone-danger' : 'tone-ok') + '">' + (st.debt ? 'پرداخت نشده' : 'پرداخت شده، ' + esc(pay ? pay.method : '')) + '</b></div>' +
         '</div>' +
         '<div class="gm-prog' + (m.prog ? '' : st.key === 'late' ? ' gm-prog--late' : ' gm-prog--wait') + '">' + icon(m.prog ? 'check' : 'clock') +
-          '<div><b>' + (m.prog ? 'برنامه تحویل شد · ' + GP.jLabel(m.prog) : 'هنوز برنامه‌ای تحویل نشده') + '</b>' +
+          '<div><b>' + (m.prog ? 'برنامه تحویل شد، ' + GP.jLabel(m.prog) : 'هنوز برنامه‌ای تحویل نشده') + '</b>' +
           '<small>' + (m.prog ? 'شاگرد برنامه‌اش را در پنل خودش می‌بیند. محتوای برنامه فقط بین مربی و شاگرد است.' :
             (st.since ? fa(st.since) + ' روز از ثبت‌نام گذشته' : 'امروز ثبت‌نام کرده') + (st.key === 'late' ? ' — بیشتر از ' + fa(g.settings.qcDays) + ' روز مجاز' : '')) + '</small></div></div>' +
         '<div class="menu mt-4">' +

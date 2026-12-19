@@ -44,7 +44,7 @@
       if (!done && amt) open++;
       return '<div class="row">' + GP.gAvatar(c) +
         '<span class="row__main"><span class="row__title">' + esc(c.name) + '</span>' +
-        '<span class="row__sub">' + fa(mine.length) + ' شهریه · سهم ' + fa(c.split) + '٪ · <b class="text">' + GP.money(amt) + '</b></span></span>' +
+        '<span class="row__sub">' + fa(mine.length) + ' شهریه، سهم ' + fa(c.split) + '٪، <b class="text">' + GP.money(amt) + '</b></span></span>' +
         '<span class="row__end">' + (done ? '<span class="pill pill--ok">' + icon('check') + 'تسویه شد</span>' :
           amt ? '<button class="btn btn--secondary btn--sm" type="button" data-settle="' + c.id + '">تسویه</button>' : '<span class="pill">چیزی نیست</span>') + '</span></div>';
     }).join('') : '<div class="empty" style="border:0"><div class="empty__text">در این ماه پرداختی ثبت نشده.</div></div>';
@@ -56,7 +56,7 @@
       var m = GP.gMember(p.memberId) || { name: 'شاگرد حذف‌شده', tone: 1 }, c = GP.gCoach(p.coachId), plan = GP.gPlan(p.plan);
       return '<div class="row">' + GP.gAvatar(m, 'avatar--sm') +
         '<span class="row__main"><span class="row__title">' + esc(m.name) + '</span>' +
-        '<span class="row__sub">' + GP.jLabel(p.date) + ' · ' + (p.kind === 'renew' ? 'تمدید ' : '') + esc(plan ? plan.label : '') + ' · ' + esc(c ? c.name : '—') + '</span></span>' +
+        '<span class="row__sub">' + GP.jLabel(p.date) + '، ' + (p.kind === 'renew' ? 'تمدید ' : '') + esc(plan ? plan.label : '') + '، ' + esc(c ? c.name : '—') + '</span></span>' +
         '<span class="row__end pay-end"><b>' + GP.moneyShort(p.amount) + '</b>' +
           (p.paid ? '<small class="muted">' + esc(p.method) + '</small>' : '<button class="btn btn--secondary btn--sm" type="button" data-pay="' + p.id + '">ثبت پرداخت</button>') + '</span></div>';
     }).join('') : '<div class="empty" style="border:0"><div class="empty__text">' + (onlyDebt ? 'پرداخت‌نشده‌ای نیست.' : 'پرداختی نیست.') + '</div></div>';

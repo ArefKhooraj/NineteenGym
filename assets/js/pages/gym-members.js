@@ -28,7 +28,7 @@
     var g = GP.gym();
     var list = g.members.slice().sort(function (a, b) { return order(a) - order(b); });
     $('#member-list').innerHTML = list.map(function (m) { return GP.gMemberRow(m); }).join('');
-    $('#count').textContent = fa(list.filter(function (m) { return GP.gState(m).key !== 'expired'; }).length) + ' شاگرد فعال · ' + fa(list.length) + ' کل';
+    $('#count').textContent = fa(list.filter(function (m) { return GP.gState(m).key !== 'expired'; }).length) + ' شاگرد فعال، ' + fa(list.length) + ' کل';
 
     var tags = list.map(function (m) { return GP.gState(m).tags.join(' ').split(' '); });
     $('#st-chips').innerHTML = STATES.map(function (s) {

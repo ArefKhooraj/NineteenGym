@@ -27,7 +27,7 @@
     return '<button class="menu__item coach-pick" type="button" data-coach="' + x.c.id + '" role="radio">' +
       GP.gAvatar(x.c, 'avatar--sm') +
       '<span class="grow">' + esc(x.c.name) + (i === 0 ? ' <span class="tag tag--ok">کم‌بارتر</span>' : '') +
-      '<small>' + esc(x.c.spec) + ' · ' + fa(x.st.active) + ' شاگرد · ' + fa(x.st.waiting) + ' منتظر</small></span>' +
+      '<small>' + esc(x.c.spec) + '، ' + fa(x.st.active) + ' شاگرد، ' + fa(x.st.waiting) + ' منتظر</small></span>' +
       '<span class="check">' + icon('check') + '</span></button>';
   }).join('');
 
@@ -105,7 +105,7 @@
       date: start, paid: f.paid, method: f.paid ? f.method : '', kind: 'new' });
     GP.gymSave();
     var c = GP.gCoach(f.coach);
-    GP.flash(name + ' ثبت شد' + ($('#r-sms').checked ? ' · پیامک برای شاگرد و ' + c.name + ' رفت' : ''));
+    GP.flash(name + ' ثبت شد' + ($('#r-sms').checked ? '، پیامک برای شاگرد و ' + c.name + ' رفت' : ''));
     location.href = 'members.html';
   }
 

@@ -23,7 +23,7 @@
   function render() {
     var g = GP.gym();
     var act = g.coaches.filter(function (c) { return c.status === 'active'; }).length;
-    $('#count').textContent = fa(act) + ' مربی فعال' + (g.coaches.length > act ? ' · ' + fa(g.coaches.length - act) + ' دعوت در انتظار' : '');
+    $('#count').textContent = fa(act) + ' مربی فعال' + (g.coaches.length > act ? '، ' + fa(g.coaches.length - act) + ' دعوت در انتظار' : '');
     $('#coach-cards').innerHTML = g.coaches.map(function (c) {
       var cs = GP.gCoachStats(c);
       if (c.status === 'invited') {
@@ -65,7 +65,7 @@
       '</div>' +
       '<div class="sheet__label mt-4">سهم مربی از شهریه</div>' +
       '<div class="chips" id="c-split">' + splitChips(c.split, 'data-split') + '</div>' +
-      '<p class="hint mt-2">از هر ' + GP.money(1800000) + ': مربی ' + GP.money(1800000 * c.split / 100) + ' · باشگاه ' + GP.money(1800000 * (100 - c.split) / 100) + '. فقط روی ثبت‌نام‌های بعدی اثر دارد.</p>' +
+      '<p class="hint mt-2">از هر ' + GP.money(1800000) + ': مربی ' + GP.money(1800000 * c.split / 100) + '، باشگاه ' + GP.money(1800000 * (100 - c.split) / 100) + '. فقط روی ثبت‌نام‌های بعدی اثر دارد.</p>' +
       '<div class="menu mt-4">' +
         '<a class="menu__item" href="members.html#c' + c.id + '"><span class="row__icon">' + icon('users') + '</span><span class="grow">شاگردان ' + esc(c.name) + '<small>' + fa(cs.members.length) + ' نفر با سابقه</small></span>' + icon('chevron-left', 'muted') + '</a>' +
         '<a class="menu__item" href="register.html?coach=' + c.id + '"><span class="row__icon">' + icon('user-plus') + '</span><span class="grow">ثبت‌نام شاگرد برای این مربی</span>' + icon('chevron-left', 'muted') + '</a>' +
@@ -104,7 +104,7 @@
     g.members.forEach(function (m) { if (m.coachId === id) { m.coachId = to.id; moved++; } });
     g.coaches = g.coaches.filter(function (c) { return c.id !== id; });
     GP.gymSave(); GP.closeAllSheets(); render();
-    GP.undoToast(name + ' حذف شد · ' + fa(moved) + ' شاگرد به ' + to.name + ' رسید', function () {
+    GP.undoToast(name + ' حذف شد، ' + fa(moved) + ' شاگرد به ' + to.name + ' رسید', function () {
       g.coaches = snapC; g.members = snapM; GP.gymSave(); render();
     });
   }

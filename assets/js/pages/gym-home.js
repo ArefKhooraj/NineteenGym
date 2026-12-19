@@ -53,8 +53,8 @@
     /* ---- مربی‌ها ---- */
     $('#coach-list').innerHTML = g.coaches.map(function (c) {
       var cs = GP.gCoachStats(c);
-      var sub = c.status === 'invited' ? 'دعوت شده · هنوز نپذیرفته' :
-        fa(cs.active) + ' شاگرد · ' + fa(cs.waiting) + ' منتظر · تمدید ' + fa(c.renewRate) + '٪';
+      var sub = c.status === 'invited' ? 'دعوت شده، هنوز نپذیرفته' :
+        fa(cs.active) + ' شاگرد، ' + fa(cs.waiting) + ' منتظر، تمدید ' + fa(c.renewRate) + '٪';
       return '<a class="row" href="coaches.html#c' + c.id + '">' + GP.gAvatar(c) +
         '<span class="row__main"><span class="row__title">' + esc(c.name) + '</span><span class="row__sub">' + sub + '</span></span>' +
         '<span class="row__end">' + (cs.late ? '<span class="pill pill--danger">' + fa(cs.late) + ' دیر</span>' :

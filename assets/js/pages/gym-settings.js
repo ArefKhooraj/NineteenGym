@@ -16,7 +16,7 @@
 
   function splits() {
     $('#s-split').innerHTML = [40, 50, 60, 70].map(function (v) {
-      return '<button class="chip chip--accent' + (v === s.split ? ' is-on' : '') + '" type="button" data-split="' + v + '">' + fa(v) + '٪ مربی · ' + fa(100 - v) + '٪ باشگاه</button>';
+      return '<button class="chip chip--accent' + (v === s.split ? ' is-on' : '') + '" type="button" data-split="' + v + '">' + fa(v) + '٪ مربی، ' + fa(100 - v) + '٪ باشگاه</button>';
     }).join('');
   }
   splits();
