@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ثبت‌نام شاگرد — NineteenGym</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+  <link rel="stylesheet" href="../assets/css/pages/gym.css">
+</head>
+<body class="app app--task">
+
+  <header class="topbar topbar--task">
+    <a class="icon-btn" href="members.html" aria-label="بازگشت"><svg class="i"><use href="#i-x"></use></svg></a>
+    <div class="topbar__heading"><div class="topbar__title">ثبت‌نام شاگرد</div><div class="topbar__sub" id="gym-name"></div></div>
+    <button class="icon-btn" data-theme-toggle aria-label="تغییر تم"><svg class="i only-dark"><use href="#i-sun"></use></svg><svg class="i only-light"><use href="#i-moon"></use></svg></button>
+  </header>
+
+  <main class="page">
+    <form class="form" id="reg" novalidate onsubmit="return false">
+      <div class="field">
+        <label class="label" for="r-name">نام و نام خانوادگی</label>
+        <input class="input input--lg" id="r-name" placeholder="مثلاً نگار احمدی" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="r-phone">موبایل</label>
+        <input class="input ltr" id="r-phone" type="tel" inputmode="numeric" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" style="text-align:right">
+        <span class="hint">شاگرد با همین شماره وارد پنلش می‌شود و برنامه را از مربی می‌گیرد.</span>
+      </div>
+      <div class="field">
+        <span class="label">جنسیت</span>
+        <div class="seg" id="r-sex">
+          <button class="seg__btn is-on" type="button" data-v="مرد">آقا</button>
+          <button class="seg__btn" type="button" data-v="زن">خانم</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">دوره</span>
+        <div class="plan-picks" id="r-plans"></div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="r-start">شروع دوره</label>
+        <div class="row-flex">
+          <input class="input grow ltr" id="r-start" inputmode="numeric" style="text-align:right" aria-describedby="r-end">
+          <span class="date-end" id="r-end"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">مربی</span>
+        <div class="menu coach-picks" id="r-coaches"></div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="r-price">شهریه</label>
+        <div class="input-wrap"><input class="input" id="r-price" inputmode="numeric"><span class="input-wrap__suffix">تومان</span></div>
+        <span class="hint" id="r-price-hint"></span>
+      </div>
+
+      <div class="field">
+        <span class="label">پرداخت</span>
+        <div class="seg" id="r-paid">
+          <button class="seg__btn is-on" type="button" data-v="1"><svg class="i"><use href="#i-check"></use></svg>پرداخت شد</button>
+          <button class="seg__btn" type="button" data-v="0">بعداً می‌پردازد</button>
+        </div>
+        <div class="chips mt-2" id="r-method" data-chips="single"></div>
+      </div>
+
+      <div class="split-box" id="r-split" aria-live="polite"></div>
+
+      <label class="switch">
+        <input type="checkbox" id="r-sms" checked><span class="switch__track"></span>
+        پیامک خوش‌آمد به شاگرد و خبر به مربی
+      </label>
+    </form>
+  </main>
+
+  <div class="action-bar">
+    <div class="action-bar__inner">
+      <button class="btn btn--primary btn--lg" type="button" id="r-save"><svg class="i"><use href="#i-check"></use></svg>ثبت‌نام</button>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/gym.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/gym-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>داشبورد باشگاه — NineteenGym</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+  <link rel="stylesheet" href="../assets/css/pages/gym.css">
+</head>
+<body class="app" data-shell="gym" data-page="home">
+
+  <main class="page page--wide">
+    <div class="hello">
+      <div class="hello__date" data-today>چهارشنبه ۲۵ آذر</div>
+      <h1 class="hello__title" id="hello"></h1>
+    </div>
+
+    <div class="home">
+      <div class="home__main">
+        <div class="stats" id="stats"></div>
+
+        <!-- کنترل کیفیت: شاگردی که بیش از N روز بی‌برنامه مانده -->
+        <div class="section-head"><h2><svg class="i"><use href="#i-shield"></use></svg>کنترل کیفیت</h2><a href="members.html#waiting">همه‌ی منتظرها</a></div>
+        <div id="qc"></div>
+
+        <!-- یادآوری تمدید -->
+        <div class="section-head"><h2><svg class="i"><use href="#i-refresh"></use></svg>تمدید</h2><button type="button" id="remind-all">یادآوری به همه</button></div>
+        <div id="renew"></div>
+
+        <div class="section-head"><h2><svg class="i"><use href="#i-dumbbell"></use></svg>مربی‌ها</h2><a href="coaches.html">مدیریت</a></div>
+        <div class="list" id="coach-list"></div>
+      </div>
+
+      <aside class="home__side">
+        <div class="section-head"><h2>دسترسی سریع</h2></div>
+        <div class="quick">
+          <a class="quick__item" href="register.html"><span class="row__icon row__icon--accent"><svg class="i"><use href="#i-user-plus"></use></svg></span><span>ثبت‌نام شاگرد<small>دوره، شهریه و مربی</small></span></a>
+          <a class="quick__item" href="coaches.html#invite"><span class="row__icon"><svg class="i"><use href="#i-send"></use></svg></span><span>دعوت مربی<small>با شماره موبایل</small></span></a>
+          <a class="quick__item" href="finance.html"><span class="row__icon"><svg class="i"><use href="#i-activity"></use></svg></span><span>تسویه با مربی‌ها<small>سهم هر مربی این ماه</small></span></a>
+          <a class="quick__item" href="settings.html"><span class="row__icon"><svg class="i"><use href="#i-sliders"></use></svg></span><span>قیمت‌ها و تنظیمات<small>دوره‌ها، سهم، یادآوری‌ها</small></span></a>
+        </div>
+
+        <div class="invite mt-4">
+          <div class="invite__title">ثبت‌نام بدون صف در پذیرش</div>
+          <p class="small text-2 mt-2">این لینک را بفرستید یا QR آن را کنار پذیرش بگذارید. شاگرد خودش مشخصاتش را وارد می‌کند؛ شما فقط مربی و پرداخت را تأیید می‌کنید.</p>
+          <div class="invite__link">
+            <span>nineteengym.ir/g/arena</span>
+            <button class="btn btn--primary btn--sm" data-toast="لینک ثبت‌نام باشگاه کپی شد"><svg class="i"><use href="#i-copy"></use></svg>کپی</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/gym.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/gym-home.js"></script>
+</body>
+</html>

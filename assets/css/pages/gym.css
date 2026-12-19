@@ -1,0 +1,166 @@
+/* =============================================================
+   پنل باشگاه: داشبورد، شاگردان، ثبت‌نام، مربی‌ها، مالی، تنظیمات
+   (روی coach.css سوار است: stats، hello، invite، quick، list-tools)
+   ============================================================= */
+
+/* ---------- نوار بالا ---------- */
+.brand__gym { display: grid; line-height: 1.15; }
+.brand__gym small { color: var(--muted); font-size: var(--fs-2xs); font-weight: var(--fw-bold); }
+.topbar .icon-btn.is-on { color: var(--accent); }
+
+/* ---------- کمکی‌ها ---------- */
+.section-head h2 { display: inline-flex; align-items: center; gap: var(--s-2); }
+.section-head h2 .i { width: 19px; height: 19px; color: var(--accent); }
+.callout--danger { background: var(--danger-soft); }
+.callout--danger > .i { color: var(--danger); }
+.callout--ok { background: var(--ok-soft); }
+.callout--ok > .i { color: var(--ok); }
+.tag--danger { background: var(--danger-soft); color: var(--danger); }
+.tag--ok { background: var(--ok-soft); color: var(--ok); }
+.tone-muted { color: var(--muted); }
+.text { color: var(--text); }
+.stat__num small { margin-inline-start: 3px; font-size: var(--fs-sm); color: var(--muted); }
+.input.is-invalid { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+
+/* ردیف شاگرد (کل ردیف شیت جزئیات را باز می‌کند) */
+.g-row { cursor: pointer; text-align: start; }
+.g-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.g-row .row__end .btn { white-space: nowrap; }
+.g-row .pill .i { width: 13px; height: 13px; }
+
+/* ---------- شیت جزئیات شاگرد / مربی ---------- */
+.gm-head { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.gm-head__name { font-size: var(--fs-xl); font-weight: var(--fw-black); }
+.gm-head__phone { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: var(--fs-sm); text-decoration: none; direction: ltr; }
+.gm-head__phone .i { width: 14px; height: 14px; }
+.gm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.gm-grid > div { padding: var(--s-3); border-radius: var(--r-md); background: var(--surface-2); }
+.gm-grid small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.gm-grid b { font-weight: var(--fw-black); }
+.gm-prog {
+  display: flex;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--ok-soft);
+}
+.gm-prog > .i { flex: none; margin-top: 2px; color: var(--ok); }
+.gm-prog small { display: block; color: var(--text-2); font-size: var(--fs-xs); line-height: 1.6; }
+.gm-prog--wait { background: var(--accent-soft); }
+.gm-prog--wait > .i { color: var(--accent); }
+.gm-prog--late { background: var(--danger-soft); }
+.gm-prog--late > .i { color: var(--danger); }
+.menu__item.is-on { background: var(--accent-soft); }
+
+/* ---------- انتخاب دوره ---------- */
+.plan-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+.plan-pick {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-3) var(--s-2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.plan-pick b { font-weight: var(--fw-black); }
+.plan-pick span { color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.plan-pick.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.plan-pick.is-on span { color: var(--accent); }
+
+/* ---------- فرم ثبت‌نام ---------- */
+.date-end { flex: none; color: var(--text-2); font-size: var(--fs-sm); font-weight: var(--fw-heavy); }
+.coach-picks .menu__item small { display: block; }
+.coach-pick .check { margin-inline-start: auto; }
+.coach-pick.is-on > .check { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.coach-pick:not(.is-on) > .check .i { opacity: 0; }
+
+.split-box {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.split-bar { display: flex; height: 8px; overflow: hidden; border-radius: 99px; background: var(--surface-3); }
+.split-bar span { background: var(--accent); border-radius: 99px; transition: width var(--dur); }
+.split-box__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); font-size: var(--fs-sm); }
+.split-box__row > span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.split-box__row small { color: var(--muted); }
+.split-box__row b { font-weight: var(--fw-black); white-space: nowrap; }
+.gym-mark { background: var(--surface-3); color: var(--text-2); }
+.gym-mark .i { width: 15px; height: 15px; }
+
+/* ---------- کارت مربی ---------- */
+.coach-cards { display: grid; gap: var(--s-3); }
+.coach-card {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+button.coach-card:hover { border-color: var(--line-strong); }
+.coach-card--invited { border-style: dashed; cursor: default; gap: 0; }
+.coach-card__head { display: flex; align-items: center; gap: var(--s-3); }
+.coach-card__head b { display: block; font-weight: var(--fw-black); }
+.coach-card__head small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.coach-card__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-1); text-align: center; }
+.coach-card__stats > span { display: grid; gap: 2px; padding: var(--s-2) 2px; border-radius: var(--r-md); background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: var(--fw-bold); line-height: 1.3; }
+.coach-card__stats b { color: var(--text); font-size: var(--fs-lg); font-weight: var(--fw-black); }
+.coach-card__stats b.tone-ok { color: var(--ok); }
+.coach-card__stats b.tone-warn { color: var(--warn); }
+.coach-card__stats b.tone-danger { color: var(--danger); }
+.coach-card__stats b.tone-accent { color: var(--accent); }
+.coach-card__foot { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.coach-card__foot b { color: var(--text); }
+p.hint .i { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* ---------- مالی ---------- */
+.metric--accent { border-color: var(--accent-line); background: var(--accent-soft); }
+.metric__sub { color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.pay-end { display: grid; justify-items: end; gap: 2px; }
+.pay-end b { font-weight: var(--fw-black); white-space: nowrap; }
+#settle .row, #payments .row { cursor: default; }
+
+/* ---------- تنظیمات ---------- */
+.logo-up {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  color: var(--text);
+  font-weight: var(--fw-heavy);
+  cursor: pointer;
+}
+.logo-up .i { color: var(--accent); }
+.logo-up small { display: block; color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.set-row b { display: block; font-weight: var(--fw-heavy); }
+.set-row small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.mini-step { display: inline-flex; align-items: center; gap: var(--s-1); flex: none; }
+.mini-step b { min-width: 56px; text-align: center; font-weight: var(--fw-black); }
+.switch--row { display: flex; width: 100%; padding: var(--s-1) 0; }
+
+@media (min-width: 960px) {
+  .coach-cards { grid-template-columns: repeat(2, 1fr); }
+  .list-tools { grid-template-columns: 1fr; }
+}
+
+/* ردیف‌هایی که با span ساخته شده‌اند (داخل دکمه/لینک) */
+.row__main > .row__title, .row__main > .row__sub { display: block; }
+.row__end { flex: none; }
+.row__end .pill { white-space: nowrap; }

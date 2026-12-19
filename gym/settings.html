@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تنظیمات باشگاه — NineteenGym</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+  <link rel="stylesheet" href="../assets/css/pages/gym.css">
+</head>
+<body class="app" data-shell="gym" data-page="settings">
+
+  <main class="page">
+    <div class="page-head"><h1 class="page-head__title">تنظیمات باشگاه</h1></div>
+    <form class="form" id="set" onsubmit="return false">
+      <div class="panel form">
+        <div class="field"><label class="label" for="s-name">نام باشگاه</label><input class="input" id="s-name"></div>
+        <div class="field"><label class="label" for="s-phone">تلفن</label><input class="input ltr" id="s-phone" style="text-align:right"></div>
+        <div class="field"><label class="label" for="s-address">نشانی</label><input class="input" id="s-address"></div>
+        <div class="field">
+          <span class="label">لوگو</span>
+          <label class="logo-up"><input type="file" accept="image/*" hidden id="s-logo"><svg class="i"><use href="#i-camera"></use></svg><span>انتخاب لوگو<small>روی PDF برنامه‌ی شاگردان باشگاه چاپ می‌شود</small></span></label>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>دوره‌ها و شهریه</h2></div>
+      <div class="panel form" id="s-plans"></div>
+
+      <div class="section-head"><h2>سهم مربی</h2></div>
+      <div class="panel form">
+        <div class="field"><span class="label">سهم پیش‌فرض مربی از شهریه</span><div class="chips" id="s-split"></div>
+          <span class="hint">برای هر مربی جداگانه هم از صفحه‌ی «مربی‌ها» قابل تغییر است.</span></div>
+      </div>
+
+      <div class="section-head"><h2>هشدارها و یادآوری</h2></div>
+      <div class="panel form">
+        <div class="set-row"><div><b>هشدار کنترل کیفیت</b><small>اگر مربی تا این چند روز برنامه نداد</small></div><div class="mini-step" data-key="qcDays"></div></div>
+        <div class="set-row"><div><b>یادآوری تمدید</b><small>چند روز مانده به پایان دوره</small></div><div class="mini-step" data-key="renewDays"></div></div>
+        <label class="switch switch--row"><span class="grow">پیامک خوش‌آمد به شاگرد جدید</span><input type="checkbox" data-key="smsWelcome"><span class="switch__track"></span></label>
+        <label class="switch switch--row"><span class="grow">پیامک خودکار یادآوری تمدید</span><input type="checkbox" data-key="smsRenew"><span class="switch__track"></span></label>
+        <label class="switch switch--row"><span class="grow">خبر به مربی وقتی شاگرد جدید می‌گیرد</span><input type="checkbox" data-key="smsCoach"><span class="switch__track"></span></label>
+      </div>
+
+      <button class="btn btn--primary btn--lg btn--block mt-6" type="button" id="s-save"><svg class="i"><use href="#i-check"></use></svg>ذخیره‌ی تنظیمات</button>
+      <button class="btn btn--ghost btn--block mt-2" type="button" id="s-reset"><svg class="i"><use href="#i-refresh"></use></svg>بازگرداندن داده‌های نمونه</button>
+    </form>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/gym.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/gym-settings.js"></script>
+</body>
+</html>

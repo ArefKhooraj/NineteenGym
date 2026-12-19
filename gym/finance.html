@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مالی باشگاه — NineteenGym</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+  <link rel="stylesheet" href="../assets/css/pages/gym.css">
+</head>
+<body class="app" data-shell="gym" data-page="finance">
+
+  <main class="page page--wide">
+    <div class="page-head page-head--row">
+      <div>
+        <h1 class="page-head__title">مالی</h1>
+        <div class="page-head__sub">شهریه‌ها و سهم مربی‌ها</div>
+      </div>
+    </div>
+    <div class="seg seg--sm mb-4" id="months" role="tablist" aria-label="ماه"></div>
+    <div class="metrics" id="totals"></div>
+
+    <div class="section-head"><h2>تسویه با مربی‌ها</h2><span class="muted small" id="settle-hint"></span></div>
+    <div class="list" id="settle"></div>
+
+    <div class="section-head"><h2>پرداخت‌ها</h2>
+      <div class="chips" id="pay-filter" data-chips="single">
+        <button class="chip is-on" type="button" data-v="">همه</button>
+        <button class="chip" type="button" data-v="debt">پرداخت‌نشده</button>
+      </div>
+    </div>
+    <div class="list" id="payments"></div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/gym.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/gym-finance.js"></script>
+</body>
+</html>

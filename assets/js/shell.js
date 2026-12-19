@@ -7,6 +7,7 @@
 (function () {
   var GP = window.GP, icon = GP.icon;
   var body = document.body;
+  if (body.dataset.shell === 'gym') return gymShell();
   if (body.dataset.shell !== 'coach') return;
 
   var page = body.dataset.page;
@@ -72,4 +73,39 @@
 
   body.insertAdjacentHTML('afterbegin', topbar);
   body.insertAdjacentHTML('beforeend', tabbar + createSheet + notifs);
+
+  /* ---------- پوسته‌ی پنل باشگاه ----------
+     <body data-shell="gym" data-page="home|members|coaches|finance|settings"> */
+  function gymShell() {
+    var page = body.dataset.page;
+    var NAV = [
+      { id: 'home',    href: 'index.html',   icon: 'home',     label: 'خانه' },
+      { id: 'members', href: 'members.html', icon: 'users',    label: 'شاگردان' },
+      { id: 'coaches', href: 'coaches.html', icon: 'dumbbell', label: 'مربی‌ها' },
+      { id: 'finance', href: 'finance.html', icon: 'activity', label: 'مالی' }
+    ];
+    var link = function (n, cls) {
+      var on = n.id === page;
+      return '<a class="' + cls + (on ? ' is-on' : '') + '" href="' + n.href + '"' + (on ? ' aria-current="page"' : '') + '>' +
+        icon(n.icon) + '<span>' + n.label + '</span></a>';
+    };
+    var name = GP.gym ? GP.gym().settings.name : 'باشگاه';
+    body.insertAdjacentHTML('afterbegin',
+      '<header class="topbar">' +
+        '<a class="brand" href="index.html"><span class="brand__mark">' + icon('logo') + '</span><span class="brand__gym">NineteenGym<small>' + GP.esc(name) + '</small></span></a>' +
+        '<nav class="nav-desktop" aria-label="ناوبری باشگاه">' + NAV.map(function (n) { return link(n, ''); }).join('') + '</nav>' +
+        '<span class="topbar__spacer"></span>' +
+        '<a class="btn btn--primary btn--sm desktop-only" href="register.html">' + icon('user-plus') + 'ثبت‌نام شاگرد</a>' +
+        '<button class="icon-btn" data-theme-toggle aria-label="تغییر تم">' +
+          '<svg class="i only-dark" aria-hidden="true"><use href="#i-sun"></use></svg>' +
+          '<svg class="i only-light" aria-hidden="true"><use href="#i-moon"></use></svg></button>' +
+        '<a class="icon-btn' + (page === 'settings' ? ' is-on' : '') + '" href="settings.html" aria-label="تنظیمات باشگاه">' + icon('sliders') + '</a>' +
+      '</header>');
+    body.insertAdjacentHTML('beforeend',
+      '<nav class="tabbar" aria-label="ناوبری باشگاه">' +
+        link(NAV[0], 'tabbar__item') + link(NAV[1], 'tabbar__item') +
+        '<a class="tabbar__fab" href="register.html" aria-label="ثبت‌نام شاگرد">' + icon('plus') + '</a>' +
+        link(NAV[2], 'tabbar__item') + link(NAV[3], 'tabbar__item') +
+      '</nav>');
+  }
 })();

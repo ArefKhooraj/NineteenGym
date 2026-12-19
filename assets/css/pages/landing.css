@@ -158,3 +158,6 @@
   .lp-nav [data-theme-toggle] { display: none; }
   .topbar .brand { gap: 8px; }
 }
+
+/* کارت باشگاه زیر دو کارت مربی و شاگرد، تمام‌عرض */
+@media (min-width: 960px) { .role--wide { grid-column: 1 / -1; } }

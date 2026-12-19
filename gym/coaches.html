@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مربی‌های باشگاه — NineteenGym</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/coach.css">
+  <link rel="stylesheet" href="../assets/css/pages/gym.css">
+</head>
+<body class="app" data-shell="gym" data-page="coaches">
+
+  <main class="page page--wide">
+    <div class="page-head page-head--row">
+      <div>
+        <h1 class="page-head__title">مربی‌ها</h1>
+        <div class="page-head__sub" id="count"></div>
+      </div>
+      <button class="btn btn--secondary btn--sm" type="button" data-open-sheet="sheet-invite"><svg class="i"><use href="#i-send"></use></svg>دعوت مربی</button>
+    </div>
+    <div class="coach-cards" id="coach-cards"></div>
+    <p class="hint mt-4"><svg class="i"><use href="#i-info"></use></svg> اگر مربی‌ای از باشگاه برود، شاگردان و سابقه‌شان در باشگاه می‌مانند و به مربی دیگری سپرده می‌شوند.</p>
+  </main>
+
+  <div class="sheet" id="sheet-invite" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="دعوت مربی">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head"><div class="sheet__title">دعوت مربی</div><button class="icon-btn" data-close-sheet aria-label="بستن"><svg class="i"><use href="#i-x"></use></svg></button></div>
+      <div class="sheet__body">
+        <div class="form">
+          <div class="field"><label class="label" for="i-name">نام مربی</label><input class="input" id="i-name" placeholder="مثلاً سینا رحیمی" data-autofocus></div>
+          <div class="field"><label class="label" for="i-phone">موبایل</label><input class="input ltr" id="i-phone" type="tel" inputmode="numeric" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" style="text-align:right">
+            <span class="hint">پیامک دعوت می‌رود. اگر مربی قبلاً در NineteenGym حساب داشته باشد، باشگاه شما به محل‌های کارش اضافه می‌شود.</span></div>
+          <div class="field"><span class="label">سهم مربی از شهریه</span><div class="chips" id="i-split"></div></div>
+        </div>
+      </div>
+      <div class="sheet__foot"><button class="btn btn--primary btn--block" type="button" id="i-send"><svg class="i"><use href="#i-send"></use></svg>ارسال دعوت</button></div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-coach" hidden>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="مربی">
+      <div class="sheet__grab"></div>
+      <div class="sheet__body" id="coach-body"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/gym.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/gym-coaches.js"></script>
+</body>
+</html>

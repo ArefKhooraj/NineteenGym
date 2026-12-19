@@ -24,7 +24,7 @@
       $$('.role-card').forEach(function (r) { r.classList.toggle('is-on', r === role); r.setAttribute('aria-checked', r === role); });
       $$('[data-role-only]').forEach(function (x) { x.hidden = x.dataset.roleOnly !== role.dataset.role; });
       var next = $('#after-code');
-      if (next) next.setAttribute('href', role.dataset.role === 'coach' ? '../coach/index.html' : '../student/index.html');
+      if (next) next.setAttribute('href', { coach: '../coach/index.html', student: '../student/index.html', gym: '../gym/index.html' }[role.dataset.role]);
     }
   });
 
