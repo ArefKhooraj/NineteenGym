@@ -41,19 +41,7 @@
   }
 
   /* ---------- سربرگ ---------- */
-  function renderHeader() {
-    var v = GP.bmi(student.h, student.w), info = GP.bmiInfo(v);
-    $('#tb-sub').textContent = student.name + ' · ' + prog.period.title;
-    $('#who').innerHTML =
-      '<span class="avatar" data-tone="' + student.tone + '">' + esc(GP.initials(student.name)) + '</span>' +
-      '<div class="grow"><div class="who__name">' + esc(student.name) + '</div>' +
-      '<div class="who__meta">' + esc(student.goal) + ' · ' + fa(student.h) + ' سانت · ' + fa(student.w) + ' کیلو</div></div>' +
-      '<span class="pill pill--' + info.tone + '">BMI ' + fa(v) + '</span>';
-
-    var lim = $('#limit');
-    lim.hidden = !student.limit;
-    if (student.limit) lim.innerHTML = icon('alert') + '<div><b>محدودیت:</b> ' + esc(student.limit) + '</div>';
-  }
+  function renderHeader() { GP.builderHeader(student, prog, 'برنامه‌ی تمرینی'); }
 
   /* ---------- نوار روزها ---------- */
   function renderDays() {
@@ -100,16 +88,29 @@
     } else {
       html = fz + (d.fasted.length ? '<div class="main-head">' + icon('dumbbell') + 'تمرین اصلی</div>' : '') +
         '<div class="ex-list" data-sec="main">' + GP.blocksHTML(d.items, { selecting: selecting && sec === 'main', picked: picked }) + '</div>' +
+        ssHintHTML(d) +
         (selecting ? '' : '<button class="add-inline" data-act="open-picker">' + icon('plus') + 'افزودن حرکت</button>');
     }
     $('#day-body').innerHTML = html;
   }
 
-  /* بخش «صبح ناشتا»: هوازی ناشتا و… جدا از جلسه‌ی اصلی */
+  /* راهنمای یک‌باره: لمس طولانی برای سوپرست را مربی خودش کشف نمی‌کند.
+     با بستن، یا اولین بار که انتخاب/سوپرست را استفاده کند، دیگر نمی‌آید. */
+  var HINT_KEY = 'gp-hint-superset';
+  function hintSeen() { try { return !!localStorage.getItem(HINT_KEY); } catch (e) { return true; } }
+  function markHint() { try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {} }
+  function ssHintHTML(d) {
+    if (selecting || hintSeen() || d.items.length < 2) return '';
+    return '<div class="tip" role="note">' + icon('link') +
+      '<p><b>نکته:</b> انگشتت را روی یک حرکت نگه دار تا چند حرکت را با هم انتخاب کنی و <b>سوپرست</b> بسازی.</p>' +
+      '<button class="icon-btn icon-btn--sm" data-act="hint-close" aria-label="بستن راهنما">' + icon('x') + '</button></div>';
+  }
+
+  /* بخش «صبح ناشتا»: هوازی ناشتا و… جدا از جلسه‌ی اصلی.
+     بیشتر روزها ناشتا ندارند، پس تا خالی است جایی نمی‌گیرد و
+     از منوی ⋮ روز اضافه می‌شود. */
   function fastedHTML(d) {
-    if (!d.fasted.length) {
-      return selecting ? '' : '<button class="fasted-add" data-act="open-picker" data-sec="fasted">' + icon('sunrise') + 'افزودن تمرین صبح ناشتا</button>';
-    }
+    if (!d.fasted.length) return '';
     return '<section class="fasted"><div class="fasted__head">' + icon('sunrise') + 'صبح ناشتا <small>قبل از صبحانه</small></div>' +
       '<div class="ex-list" data-sec="fasted">' + GP.blocksHTML(d.fasted, { selecting: selecting && sec === 'fasted', picked: picked }) + '</div>' +
       (selecting ? '' : '<button class="add-inline" data-act="open-picker" data-sec="fasted">' + icon('plus') + 'افزودن به ناشتا</button>') +
@@ -144,6 +145,7 @@
     var d = day();
     $('#day-sheet-title').textContent = GP.DAYS[dayIdx] + (d.title && !d.rest ? ' · ' + d.title : '');
     $('#day-menu').innerHTML =
+      (d.fasted.length ? '' : menuItem('sunrise', 'افزودن تمرین صبح ناشتا', 'مثلاً هوازی ناشتا، جدا از جلسه‌ی اصلی', 'add-fasted')) +
       menuItem('copy', 'کپی این روز به…', 'مثلاً همین تمرین برای روز دوم سینه', 'copy-to', d.rest || !d.items.length) +
       menuItem('refresh', 'جایگزینی با روز دیگر', 'محتوای یک روز دیگر اینجا کپی می‌شود', 'copy-from') +
       menuItem(d.rest ? 'dumbbell' : 'moon', d.rest ? 'تبدیل به روز تمرین' : 'تبدیل به روز استراحت', '', 'toggle-rest') +
@@ -158,6 +160,22 @@
   }
 
   function exitSelect() { selecting = false; picked = []; }
+
+  /* قبل از هر حذف، از روز فعلی عکس می‌گیریم تا «برگردان» آن را برگرداند.
+     پیام بعد از رندر نشان داده می‌شود (setTimeout) تا روی تغییرات بیاید. */
+  function undoDay(msg) {
+    var di = dayIdx, snap = GP.clone(prog.days[di]);
+    setTimeout(function () {
+      GP.undoToast(msg, function () {
+        prog.days[di] = snap;
+        dayIdx = di;
+        sec = 'main';
+        exitSelect();
+        save();
+        renderAll();
+      });
+    });
+  }
 
   /* ---------- سوپرست ---------- */
   function makeSuperset() {
@@ -469,6 +487,7 @@
     switch (a) {
       case 'open-picker': exitSelect(); sec = (el && el.dataset.sec) || 'main'; renderAll(); openPicker(); break;
       case 'pk-add': pickerAdd(); break;
+      case 'add-fasted': GP.closeAllSheets(); exitSelect(); sec = 'fasted'; renderAll(); openPicker(); break;
       case 'pk-custom': {
         var name = pk.q.trim();
         var id = Math.max.apply(null, GP.EXERCISES.map(function (x) { return x.id; })) + 1;
@@ -499,7 +518,7 @@
         GP.toast(GP.DAYS[dayIdx] + ' به ' + fa(n) + ' روز کپی شد');
         break;
       case 'clear-day':
-        if (!confirm('همه‌ی حرکات ' + GP.DAYS[dayIdx] + ' پاک شود؟')) return;
+        undoDay('همه‌ی حرکات ' + GP.DAYS[dayIdx] + ' پاک شد');
         d.items = [];
         d.fasted = [];
         save();
@@ -507,28 +526,29 @@
         renderAll();
         break;
 
-      case 'sel-start': sec = 'main'; selecting = true; picked = []; renderAll(); break;
+      case 'hint-close': markHint(); renderBody(); break;
+      case 'sel-start': markHint(); sec = 'main'; selecting = true; picked = []; renderAll(); break;
       case 'sel-cancel': exitSelect(); renderAll(); break;
       case 'sel-delete':
         n = picked.length;
+        undoDay(fa(n) + ' حرکت حذف شد');
         var kept = items().filter(function (_, i) { return picked.indexOf(i) < 0; });
         GP.normalize(kept);
         setItems(kept);
         exitSelect();
         save();
         renderAll();
-        GP.toast(fa(n) + ' حرکت حذف شد');
         break;
       case 'sel-superset': makeSuperset(); break;
 
       case 'ed-done': GP.closeSheet($('#sheet-edit')); break;
       case 'ed-del':
+        undoDay('«' + ((GP.ex(items()[editI].ex) || {}).n || 'حرکت') + '» حذف شد');
         items().splice(editI, 1);
         GP.normalize(items());
         save();
         GP.closeSheet($('#sheet-edit'));
         renderAll();
-        GP.toast('حرکت حذف شد');
         break;
       case 'ed-up':
       case 'ed-down':
@@ -556,6 +576,7 @@
     lpFired = false;
     lpTimer = setTimeout(function () {
       lpFired = true;
+      markHint();
       sec = secOf(r);
       selecting = true;
       picked = [+r.dataset.i];

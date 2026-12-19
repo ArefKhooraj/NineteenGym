@@ -67,6 +67,61 @@
   document.addEventListener('click', onView, true);
   document.addEventListener('keydown', onView, true);
 
+  /* ---------- سربرگ مشترک سازنده‌ها (تمرینی / غذایی / مکمل) ----------
+     نام شاگرد فقط یک بار در نوار بالا می‌آید؛ زیرش یک خط باریک
+     (محدودیت، هدف، BMI) که لمسش جزئیات کامل را در شیت باز می‌کند.
+     هدف: فضای کار روی گوشی بیشتر شود. */
+  GP.builderHeader = function (student, prog, kind) {
+    var v = GP.bmi(student.h, student.w), info = GP.bmiInfo(v);
+    var t = document.getElementById('tb-title');
+    if (t) t.textContent = student.name;
+    var sub = document.getElementById('tb-sub');
+    if (sub) sub.textContent = kind + ' · ' + prog.period.title;
+
+    var strip = document.getElementById('who');
+    if (!strip) return;
+    strip.className = 'ctx';
+    strip.setAttribute('role', 'button');
+    strip.setAttribute('tabindex', '0');
+    strip.setAttribute('aria-label', 'مشخصات و محدودیت شاگرد');
+    strip.innerHTML =
+      (student.limit ? '<span class="ctx__chip ctx__chip--danger">' + icon('alert') + esc(student.limit) + '</span>' : '') +
+      '<span class="ctx__chip">' + esc(student.goal) + '</span>' +
+      '<span class="ctx__chip">' + fa(student.h) + ' سانت · ' + fa(student.w) + ' کیلو</span>' +
+      '<span class="ctx__chip ctx__chip--' + info.tone + '">BMI ' + fa(v) + '</span>' +
+      '<span class="ctx__more">' + icon('chevron-down') + '</span>';
+
+    if (!document.getElementById('sheet-who')) {
+      document.body.insertAdjacentHTML('beforeend',
+        '<div class="sheet" id="sheet-who" hidden><div class="sheet__panel" role="dialog" aria-modal="true" aria-label="مشخصات شاگرد">' +
+        '<div class="sheet__grab"></div><div class="sheet__body">' +
+          '<div class="who"><span class="avatar avatar--lg" data-tone="' + student.tone + '">' + esc(GP.initials(student.name)) + '</span>' +
+          '<div class="grow"><div class="who__name">' + esc(student.name) + '</div><div class="who__meta">' + esc(prog.period.title) + '</div></div></div>' +
+          (student.limit ? '<div class="callout mb-4">' + icon('alert') + '<div><b>محدودیت:</b> ' + esc(student.limit) + '</div></div>' : '') +
+          '<div class="who-grid">' +
+            '<div><small>هدف</small><b>' + esc(student.goal) + '</b></div>' +
+            '<div><small>سن</small><b>' + fa(student.age) + ' سال</b></div>' +
+            '<div><small>قد</small><b>' + fa(student.h) + ' سانت</b></div>' +
+            '<div><small>وزن</small><b>' + fa(student.w) + ' کیلو</b></div>' +
+            '<div><small>BMI</small><b>' + fa(v) + ' · ' + esc(info.label) + '</b></div>' +
+          '</div>' +
+        '</div><div class="sheet__foot">' +
+          '<a class="btn btn--secondary grow" href="student.html">' + icon('user') + 'پروفایل شاگرد</a>' +
+          '<button class="btn btn--primary grow" data-close-sheet>بستن</button>' +
+        '</div></div></div>');
+    }
+    if (!strip.dataset.bound) {
+      strip.dataset.bound = '1';
+      var open = function (e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        GP.openSheet('sheet-who');
+      };
+      strip.addEventListener('click', open);
+      strip.addEventListener('keydown', open);
+    }
+  };
+
   GP.dayMeta = function (d) {
     var f = d.fasted && d.fasted.length ? ' + ناشتا' : '';
     if (d.rest) return 'استراحت' + f;
@@ -91,7 +146,7 @@
       ? '<span class="check' + (on ? ' is-on' : '') + '">' + icon('check') + '</span>'
       : '<span class="ex__idx">' + label + '</span>';
 
-    var meta = '<span class="tag">' + esc(ex.m) + '</span><span>' + esc(ex.g) + '</span>' +
+    var meta = (o.readonly ? '<span class="tag">' + esc(ex.m) + '</span>' : '') + '<span>' + esc(ex.g) + '</span>' +
       (it.rest ? '<span>' + icon('clock') + GP.restLabel(it.rest) + '</span>' : '');
 
     var note = it.note ? '<div class="ex__note">' + icon('zap') + esc(it.note) + '</div>' : '';

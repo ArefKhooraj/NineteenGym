@@ -685,3 +685,99 @@ button.sp:hover { background: var(--surface-2); }
 .exv__ico .i { width: 120px; height: 120px; stroke-width: 1.2; }
 .exv__credit { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--fs-xs, 11px); text-align: center; }
 .ex-hint { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--s-2); color: var(--muted); font-size: var(--fs-xs); }
+
+/* =============================================================
+   سربرگ فشرده‌ی سازنده‌ها (موبایل)
+   نام شاگرد در نوار بالا؛ اینجا فقط یک خط باریک که لمسش جزئیات را باز می‌کند.
+   ============================================================= */
+.ctx {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 calc(var(--s-4) * -1) var(--s-3);
+  padding: 2px var(--s-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctx::-webkit-scrollbar { display: none; }
+.ctx__chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heavy);
+  white-space: nowrap;
+}
+.ctx__chip .i { width: 14px; height: 14px; }
+.ctx__chip--danger { background: var(--danger-soft); color: var(--danger); }
+.ctx__chip--warn   { background: var(--warn-soft); color: var(--warn); }
+.ctx__chip--ok     { background: var(--ok-soft); color: var(--ok); }
+.ctx__chip--info   { background: var(--info-soft); color: var(--info); }
+.ctx__more { flex: none; display: grid; place-items: center; width: 24px; color: var(--muted); }
+.ctx:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+
+.who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.who-grid > div { padding: var(--s-3); border-radius: var(--r-md); background: var(--surface-2); }
+.who-grid > div:first-child { grid-column: 1 / -1; }
+.who-grid small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.who-grid b { font-weight: var(--fw-black); }
+#sheet-who .who { margin-bottom: var(--s-4); }
+
+/* روزهای هفته موقع اسکرول زیر نوار بالا می‌چسبند تا جابه‌جایی بین روزها همیشه در دسترس باشد */
+.page > .days {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 20;
+  padding-top: var(--s-2);
+  padding-bottom: var(--s-2);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.day { width: 70px; min-height: 54px; padding: 6px 4px; }
+
+.dayhead { margin: var(--s-2) 0 var(--s-3); }
+.dayhead__title { font-size: var(--fs-xl); line-height: 1.35; }
+
+/* نوار کالری فشرده (سازنده‌ی غذایی) */
+.fuel--compact { padding: var(--s-2) var(--s-4) var(--s-3); }
+.fuel--compact .fuel__top { margin-bottom: 6px; align-items: center; }
+.fuel--compact .fuel__kcal b { font-size: 22px; }
+.fuel--compact .fuel__kcal span { font-size: var(--fs-xs); }
+.fuel--compact .bar { height: 5px; }
+.fuel--compact .macros3 { gap: var(--s-2); margin-top: var(--s-2); }
+.fuel--compact .macro__top { margin-bottom: 3px; font-size: 11px; }
+.fuel--compact .macro .bar { height: 3px; }
+
+@media (min-width: 960px) {
+  .page > .days { position: static; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding-top: var(--s-1); }
+  .day { width: auto; min-height: 64px; }
+  .ctx { margin-inline: 0; padding-inline: 0; }
+}
+
+/* راهنمای یک‌باره (مثلاً سوپرست با لمس طولانی) */
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+.tip > .i { flex: none; margin-top: 3px; color: var(--accent); }
+.tip p { flex: 1; margin: 0; }
+.tip b { color: var(--text); }
+.tip .icon-btn { margin: -6px -6px 0 0; }

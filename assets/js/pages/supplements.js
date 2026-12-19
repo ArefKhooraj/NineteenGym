@@ -43,18 +43,7 @@
   }
 
   /* ---------- سربرگ ---------- */
-  function renderHeader() {
-    var v = GP.bmi(student.h, student.w), info = GP.bmiInfo(v);
-    $('#tb-sub').textContent = student.name + ' · ' + prog.period.title;
-    $('#who').innerHTML =
-      '<span class="avatar" data-tone="' + student.tone + '">' + esc(GP.initials(student.name)) + '</span>' +
-      '<div class="grow"><div class="who__name">' + esc(student.name) + '</div>' +
-      '<div class="who__meta">' + esc(student.goal) + ' · ' + fa(student.h) + ' سانت · ' + fa(student.w) + ' کیلو</div></div>' +
-      '<span class="pill pill--' + info.tone + '">BMI ' + fa(v) + '</span>';
-    var lim = $('#limit');
-    lim.hidden = !student.limit;
-    if (student.limit) lim.innerHTML = icon('alert') + '<div><b>محدودیت:</b> ' + esc(student.limit) + '</div>';
-  }
+  function renderHeader() { GP.builderHeader(student, prog, 'مکمل و ویتامین'); }
 
   function renderSections() {
     $('#sp-sections').innerHTML = GP.suppSectionsHTML(prog.supps, {});
@@ -322,12 +311,12 @@
   });
 
   $('#spe-del').addEventListener('click', function () {
-    var s = GP.supp(prog.supps[editI].s);
+    var s = GP.supp(prog.supps[editI].s), snap = GP.clone(prog.supps);
     prog.supps.splice(editI, 1);
     save();
     GP.closeSheet($('#sheet-sp-edit'));
     renderSections();
-    GP.toast('«' + s.n + '» حذف شد و دوباره در لیست انتخاب هست');
+    GP.undoToast('«' + s.n + '» حذف شد', function () { prog.supps = snap; save(); renderSections(); });
   });
   $('#sheet-sp-edit').addEventListener('sheet:close', function () {
     /* زمانی نماند → همان زمان پیشنهادی */

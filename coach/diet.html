@@ -17,26 +17,25 @@
   <header class="topbar topbar--task">
     <a class="icon-btn" href="student.html" aria-label="بازگشت به پروفایل شاگرد"><svg class="i"><use href="#i-back"></use></svg></a>
     <div class="topbar__heading">
-      <div class="topbar__title">برنامه غذایی</div>
+      <div class="topbar__title" id="tb-title">برنامه غذایی</div>
       <div class="topbar__sub" id="tb-sub"></div>
     </div>
     <span class="save-state desktop-only" id="save-state"><svg class="i"><use href="#i-check"></use></svg>ذخیره شد</span>
     <button class="icon-btn" data-open-sheet="sheet-program" aria-label="گزینه‌های برنامه"><svg class="i"><use href="#i-more"></use></svg></button>
-    <a class="btn btn--primary btn--sm" href="training.html#deliver" data-open-sheet="sheet-deliver"><svg class="i"><use href="#i-send"></use></svg>تحویل</a>
+    <a class="btn btn--secondary btn--sm" href="training.html#deliver" data-open-sheet="sheet-deliver"><svg class="i"><use href="#i-send"></use></svg>تحویل</a>
   </header>
 
   <main class="page">
-    <div class="who" id="who"></div>
-    <div class="callout mb-4" id="limit" hidden></div>
+    <div class="ctx" id="who"></div>
 
-    <nav class="seg seg--3 mb-4" aria-label="نوع برنامه">
+    <nav class="seg seg--3 seg--sm mb-3" aria-label="نوع برنامه">
       <a class="seg__btn" href="training.html"><svg class="i"><use href="#i-dumbbell"></use></svg>تمرینی</a>
       <a class="seg__btn is-on" href="diet.html" aria-current="page"><svg class="i"><use href="#i-utensils"></use></svg>غذایی</a>
       <a class="seg__btn" href="supplements.html"><svg class="i"><use href="#i-pill"></use></svg>مکمل</a>
     </nav>
 
     <!-- هدف روزانه و پیشرفت — چسبان -->
-    <div class="fuel" id="fuel" data-open-targets role="button" tabindex="0" aria-label="ویرایش هدف کالری و ماکرو"></div>
+    <div class="fuel fuel--compact" id="fuel" data-open-targets role="button" tabindex="0" aria-label="ویرایش هدف کالری و ماکرو"></div>
 
     <div class="meals" id="meals"></div>
   </main>

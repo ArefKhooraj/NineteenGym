@@ -50,7 +50,8 @@
 
   /* ---------- توست ---------- */
   var toastTimer;
-  GP.toast = function (msg) {
+  /* opt: { action: 'برگردان', onAction: fn }  → توست چند ثانیه بیشتر می‌ماند */
+  GP.toast = function (msg, opt) {
     var t = $('#gp-toast');
     if (!t) {
       t = document.createElement('div');
@@ -59,10 +60,25 @@
       t.setAttribute('role', 'status');
       document.body.appendChild(t);
     }
-    t.innerHTML = GP.icon('check') + '<span>' + GP.esc(msg) + '</span>';
+    var act = opt && opt.action;
+    t.classList.toggle('toast--action', !!act);
+    t.innerHTML = GP.icon(act ? 'trash' : 'check') + '<span>' + GP.esc(msg) + '</span>' +
+      (act ? '<button class="toast__btn" type="button">' + GP.icon('refresh') + GP.esc(act) + '</button>' : '');
+    if (act) {
+      t.querySelector('.toast__btn').onclick = function () {
+        clearTimeout(toastTimer);
+        t.classList.remove('is-on');
+        opt.onAction();
+      };
+    }
     requestAnimationFrame(function () { t.classList.add('is-on'); });
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2200);
+    toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, act ? 5000 : 2200);
+  };
+
+  /* حذف قابل برگشت: پیام با دکمه‌ی «برگردان» که restore را صدا می‌زند */
+  GP.undoToast = function (msg, restore) {
+    GP.toast(msg, { action: 'برگردان', onAction: function () { restore(); GP.toast('برگردانده شد'); } });
   };
 
   /* ---------- لایه‌ی «در حال انجام» ---------- */

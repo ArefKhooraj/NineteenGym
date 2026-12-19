@@ -26,18 +26,7 @@
   }
 
   /* ---------- سربرگ و نوار هدف ---------- */
-  function renderHeader() {
-    var v = GP.bmi(student.h, student.w), info = GP.bmiInfo(v);
-    $('#tb-sub').textContent = student.name + ' · ' + prog.period.title;
-    $('#who').innerHTML =
-      '<span class="avatar" data-tone="' + student.tone + '">' + esc(GP.initials(student.name)) + '</span>' +
-      '<div class="grow"><div class="who__name">' + esc(student.name) + '</div>' +
-      '<div class="who__meta">' + esc(student.goal) + ' · ' + fa(student.h) + ' سانت · ' + fa(student.w) + ' کیلو</div></div>' +
-      '<span class="pill pill--' + info.tone + '">BMI ' + fa(v) + '</span>';
-    var lim = $('#limit');
-    lim.hidden = !student.limit;
-    if (student.limit) lim.innerHTML = icon('alert') + '<div><b>محدودیت:</b> ' + esc(student.limit) + '</div>';
-  }
+  function renderHeader() { GP.builderHeader(student, prog, 'برنامه‌ی غذایی'); }
 
   function renderFuel() {
     $('#fuel').innerHTML = GP.fuelHTML(GP.dayMacros(prog.meals), prog.targets);
@@ -255,11 +244,12 @@
       return;
     }
     if ((el = t.closest('#am-del'))) {
+      var snapF = GP.clone(prog.meals), fname = (GP.food(prog.meals[cur.mi].items[cur.ii].f) || {}).n || 'غذا';
       prog.meals[cur.mi].items.splice(cur.ii, 1);
       save();
       GP.closeSheet($('#sheet-amount'));
       renderAll();
-      GP.toast('حذف شد');
+      GP.undoToast('«' + fname + '» حذف شد', function () { prog.meals = snapF; save(); renderAll(); });
       return;
     }
 
@@ -285,9 +275,10 @@
     }
     if ((el = t.closest('#mm-del'))) {
       var di = +el.dataset.mi;
-      if (!confirm('وعده‌ی «' + prog.meals[di].name + '» حذف شود؟')) return;
+      var snapM = GP.clone(prog.meals), mname = prog.meals[di].name;
       prog.meals.splice(di, 1);
       save(); GP.closeAllSheets(); renderAll();
+      GP.undoToast('وعده‌ی «' + mname + '» حذف شد', function () { prog.meals = snapM; save(); renderAll(); });
       return;
     }
     if ((el = t.closest('#mm-copy'))) {

@@ -672,3 +672,24 @@ a.seg__btn { text-decoration: none; }
   animation: spin .8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* توست با دکمه (مثلاً «برگردان» بعد از حذف) */
+.toast--action { pointer-events: auto; padding-inline-end: var(--s-2); }
+.toast--action > .i { color: var(--muted); }
+.toast__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  margin-inline-start: var(--s-2);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm, 8px);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: var(--fw-black);
+  cursor: pointer;
+}
+.toast__btn .i { width: 15px; height: 15px; color: var(--accent); }
+.toast__btn:active { background: var(--accent-soft); }
